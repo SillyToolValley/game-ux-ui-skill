@@ -22,7 +22,7 @@ Rewritten around a real overhaul of a Unity game's UI and a review of current pu
 - Judge by eye before running `audit` or `measure`.
 - **The specification pipeline is now a separate skill, `game-ui-spec`**, in English throughout. If you copied the old skill folder, delete it and copy both; files that moved would otherwise stay behind. `ui-ref spec` commands are unchanged.
 - `concept-art.md` replaces `art-concept-imagegen.md` and the art-concept brief template.
-- READMEs are shorter. Pipeline and reference-collection documentation moved to `docs/spec-pipeline.md` (four languages).
+- READMEs open with finished screens and what to ask for. Sources, the blind test and limits moved to `docs/evidence.md`. Pipeline and reference-collection documentation moved to `docs/spec-pipeline.md` (four languages).
 - The Lucid Dawn example no longer contains screenshots of other companies' games. It names each screen and links to the page that shows it.
 - The Grenade showcase shows the current direction. The earlier concept images belonged to a dropped one.
 

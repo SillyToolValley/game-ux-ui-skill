@@ -7,17 +7,31 @@
 
 **English** · [中文](README.zh.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
-A skill that helps Claude Code and other SKILL.md-compatible agents design, overhaul, and check
-**game** UI: HUDs, lobbies, shops, results, settings. It comes with `ui-ref`, a small command-line
-tool for comparing and measuring screenshots.
+Give Claude Code, or any agent that reads SKILL.md, one screen you like. It builds the rest of your **game's**
+UI to match: lobby, HUD, shop, results, settings.
 
-Version 0.6 is rewritten around what happened when the UI of a real Unity game was overhauled, and
-around a review of current public design skills and research.
+![Game lobby with a room list, a selected room and large toy-like buttons](docs/showcase/grenade/lobby.jpg)
 
-![Four lobby captures: before, the chosen concept, materials swapped only, and the recomposed screen](docs/showcase/grenade/01-lobby-reskin-vs-recompose.jpg)
+*A lobby built by Claude with this skill, as one HTML page. It was given one finished screen of the
+game and a list of what the lobby has to contain. Map pictures are placeholders.*
 
-*Grenade Party, December 2026. In step 3 every button is new and the screen still is not the
-concept. Step 4 rebuilds the layout.*
+<p>
+  <a href="docs/showcase/grenade/clubhouse.jpg"><img src="docs/showcase/grenade/clubhouse.jpg" width="32%" alt="Club room screen"></a>
+  <a href="docs/showcase/grenade/training-center.jpg"><img src="docs/showcase/grenade/training-center.jpg" width="32%" alt="Training Center screen"></a>
+  <a href="docs/showcase/grenade/garage.jpg"><img src="docs/showcase/grenade/garage.jpg" width="32%" alt="Garage screen"></a>
+</p>
+
+*The same look running in Unity: club room, training center and garage of Grenade Party. The way of working in
+this skill comes from making these screens.*
+
+## What you ask for, what you get
+
+| Say this | You get |
+| --- | --- |
+| "Design the level-up screen. Here is a capture of a game that does it well." | The screen, built at full quality in HTML or in your engine, and a page that shows it next to the capture |
+| "Overhaul the lobby to match our finished shop screen." | A new lobby made from the same buttons, panels and colours as the shop |
+| "Our whole UI looks cheap. Redo it." | Three directions drawn on your own screens to choose from, then one finished screen, then the rest |
+| "Check this screen before we ship." | A list of what is hard to read, cut off or unreachable with a gamepad, each with a crop or a number |
 
 ## Install
 
@@ -40,39 +54,16 @@ python -m pip install -e ".[browser]"   # adds shot, audit, palettes
 playwright install chromium
 ```
 
-Then ask in your own words: "Our lobby looks cheap. Overhaul it to match the new shop screen", or
-"Design the level-up screen. Here is a capture of a game that does it well."
-
-## What it does
-
-| You have | The skill's path |
-| --- | --- |
-| A new screen in a new game | **Anchor loop.** Pick one shipped game's screen, measure it, build yours, compare the two side by side, keep the best of at most three rounds. |
-| A game whose UI needs a new look | **Overhaul.** Inventory, three directions on the same three views, a decision table, a parts bench in the engine, one screen to the end, then the rest. |
-| A game with one finished screen | **Match it.** List what each part of that screen does, reuse the parts, and compare the two side by side. |
-| A finished-looking screen | **Check it where it runs.** Live captures, stressed states, real clicks and pad focus, long languages, measured text height and contrast. |
-
-A small fix only gets the checks it touches.
-
-### Rules it holds
-
-- A reskin is not a redesign. Swapping materials under the old layout does not reach a concept
-  with a different layout.
-- Raised means pressable. One accent per screen: the next action or the selection.
-- Take away before adding a second layout for small screens.
-- The style reference is the game as it looks today, not last year's concept art.
-- List up to three gaps per round, each with a crop or a number. Zero is allowed.
-- Say what was not checked.
-
 ## The tool
 
-| Command | What it does | Needs |
-| --- | --- | --- |
-| `ui-ref anchor add` / `show` | Keeps one reference screen per screen of yours, with its source and a measuring template | Python |
-| `ui-ref compare` | Side-by-side page with blur, greyscale, guides, overlay, and the previous round | Python |
-| `ui-ref measure` | **New.** Text height and contrast in any screenshot, including engine captures. The worst spot is estimated from the pixels around the text. `--versus` checks whether two areas still differ without colour | Python for 8-bit, non-interlaced PNG |
-| `ui-ref shot` | Screenshots an HTML build and starts a round | Browser extra |
-| `ui-ref audit` | Text size, contrast, safe area, clipping, and focus on an HTML build. **New:** `--stress-text` lengthens each visible piece of text of two letters or more to the low end of average translations from English | Browser extra |
+`ui-ref compare` and `measure` work on any screenshot, including captures from Unity, Unreal and Godot.
+
+| Command | What it does |
+| --- | --- |
+| `ui-ref compare` | Puts your screen next to the reference, with blur, greyscale and overlay |
+| `ui-ref measure` | Text height and contrast in a screenshot |
+| `ui-ref audit` | Text size, contrast, cut-off text and focus on an HTML screen. `--stress-text` tries longer translations |
+| `ui-ref anchor` / `shot` | Keeps the reference for each screen; captures an HTML screen |
 
 ```text
 $ ui-ref measure capture.png --box 390,246,106,36
@@ -82,70 +73,16 @@ Contrast: 3.8:1 typical, 3.8:1 at the worst spot nearby
 FAIL: contrast 3.8:1 is under 4.5:1
 ```
 
-`measure` takes one line of text, in one colour and size, at a time. An outline, a glow, or a busy scene can mislead it, so check
-the two colours it prints. `measure` and `audit` find floors that are broken. They cannot say a screen is good.
+These find text that is too small or too faint. They cannot say a screen is good, and over a busy
+background a pass is not proof.
 
-## Where the advice comes from
+## More
 
-**One real game, still in development.** Grenade Party's UI changed direction several times between August and
-December 2026 before one overhaul held. The failed attempts are listed in
-[`overhaul.md`](.claude/skills/game-ux-ui-design/references/overhaul.md): rejected sprite swaps, a
-specification that disagreed with its own concept art, and an asset pack finished before any screen
-used it. This is one team's experience, not a study.
-
-![The finished Training Center screen in English](docs/showcase/grenade/02-training-center.jpg)
-
-**Platform documents.** Text, contrast, and touch numbers were re-read at the source on 2027-01-01
-and are linked in
-[`platform-numbers.md`](.claude/skills/game-ux-ui-design/references/platform-numbers.md).
-
-**Research**, with its limits:
-
-- A visual critic helps most in the first round, and keeping the best round beats keeping the last
-  ([2604.05839](https://arxiv.org/abs/2604.05839)).
-- Models report faults on clean screens ([2611.10234](https://arxiv.org/abs/2611.10234)), so the
-  critique has no quota.
-- Compact skills helped agents far more than exhaustive ones, on a small sample of the latter
-  ([2602.12670](https://arxiv.org/abs/2602.12670)), so the specification pipeline is now a separate
-  skill.
-- We found no controlled test showing that a reference screenshot improves generated game UI. The
-  anchor loop is practice, not proof.
-
-**Other skills**, for ideas: Anthropic's `frontend-design` and `skill-creator`,
-[impeccable](https://github.com/pbakaus/impeccable),
-[hallmark](https://github.com/Nutlope/hallmark),
-[emilkowalski/skills](https://github.com/emilkowalski/skills),
-[taste-skill](https://github.com/Leonxlnx/taste-skill),
-[Unity's skills](https://github.com/Unity-Technologies/skills), and
-[Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios). No text was copied.
-
-## One small blind test
-
-Same task, one build each: rebuild an old lobby in the look of a finished screen. Claude Opus agents
-built them; fresh agents judged shuffled screenshots without knowing which was which.
-
-| Round | Result |
-| --- | --- |
-| First 0.6 draft, 0.5, no skill | 0.5 first with both judges, by a small margin. 0.6 tied with no skill |
-| Revised 0.6, 0.5, no skill | One judge put 0.6 first, the other 0.5 |
-| The same three, judged by a GPT model | 0.6 first, no skill second, 0.5 last |
-
-The first draft no longer told the agent to compare its work with the finished screen; 0.6 now does.
-All builds were close: a good finished screen to copy from did most of the work. This is too small to
-prove anything, and it does not test the engine checks or a full overhaul.
-The wording was edited further afterwards and not tested again.
-
-## Specifications and handoff
-
-Screen contracts, wireframes, clickable prototypes, and engine scaffolds moved to their own skill,
-[`game-ui-spec`](.claude/skills/game-ui-spec/). The `ui-ref spec` commands are unchanged; see
-[docs/spec-pipeline.md](docs/spec-pipeline.md). Use it to record a screen that exists.
-
-## Reference images
-
-Use gallery sites to find out which game does a screen best, then capture that screen yourself.
-Game UI Database's robots.txt (checked November 2026) bars AI agents, so `ui-ref collect` refuses it.
-Never ship another game's assets.
+- Written specifications, wireframes and engine scaffolds: the [`game-ui-spec`](.claude/skills/game-ui-spec/) skill and
+  [its guide](docs/spec-pipeline.md)
+- Sources, tests and limits: [docs/evidence.md](docs/evidence.md)
+- Capture reference screens yourself, and never ship another game's assets. `ui-ref collect` refuses Game UI
+  Database because its robots.txt bars AI agents.
 
 ## License
 
