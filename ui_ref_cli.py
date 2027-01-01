@@ -43,7 +43,7 @@ MEDIA_EXTS = IMAGE_EXTS | VIDEO_EXTS | HTML_EXTS
 MAX_DOWNLOAD_BYTES = 25 * 1024 * 1024
 MAX_ROBOTS_BYTES = 1024 * 1024
 MAX_ERROR_BODY_BYTES = 64 * 1024
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 
 DEFAULT_CONFIG = {
     "project_name": "",
@@ -1169,6 +1169,8 @@ def build_parser() -> argparse.ArgumentParser:
     # The default path: anchor on one shipped screen, build, compare, repeat.
     from ui_ref_anchor import register_anchor_commands
     register_anchor_commands(sub)
+    from ui_ref_measure import register_measure_command
+    register_measure_command(sub)
 
     # Optional team-handoff pipeline. Kept lazy so the commands above stay lightweight.
     from ui_ref_design import register_design_commands

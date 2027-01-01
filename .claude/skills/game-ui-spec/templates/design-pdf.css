@@ -1,4 +1,4 @@
-/* game-ux-ui-design — landscape PDF stylesheet for the UX/UI 디자인 문서.
+/* game-ui-spec: landscape PDF stylesheet for the UX/UI design document.
    Source stays in markdown; build_pdf.py renders md -> HTML -> (Chrome) -> PDF.
    Wide 16:9 page so the 10-column legend / state tables read without ugly wrapping. */
 
@@ -50,7 +50,7 @@ blockquote p { margin:3px 0; }
 
 /* ---- tables: the readability fix ----
    auto layout + keep-all so columns size to content and Korean wraps at spaces,
-   not mid-word; the wide 16:9 page gives long columns (GWT / UX 근거) room. */
+   not mid-word; the wide 16:9 page gives long columns (acceptance criteria / UX rationale) room. */
 table { width:100%; border-collapse:collapse; margin:9px 0 16px; font-size:11px;
         table-layout:auto; break-inside:auto; }
 thead { display:table-header-group; }          /* repeat header on page break */

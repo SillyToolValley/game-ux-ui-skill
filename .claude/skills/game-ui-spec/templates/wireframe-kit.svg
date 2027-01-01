@@ -19,7 +19,7 @@
   LABEL LENGTH BUDGET (CJK-aware): the budget is in PIXELS, not characters. A
   Hangul/CJK glyph at font-size 18 is ~18px (~2x a Latin char). Right gutter is
   270px wide, so keep right-gutter label text <= ~12 Hangul (or ~22 Latin). Put
-  the real design document in the legend table, not the SVG. If a right label would clip,
+  the detail in the legend table, not the SVG. If a right label would clip,
   shorten it (move detail to the legend) — never let text pass x=1760.
 
   THE 5 REUSABLE PIECES are defined as <symbol>/<g> patterns below. Copy a
@@ -28,7 +28,7 @@
   single point element (icon, single button, indicator dot).
 
   LEGIBILITY DO/DON'T:
-    DO  keep label text <= ~22 chars; put the real design document in the legend table.
+    DO  keep label text <= ~22 chars; put the detail in the legend table.
     DO  group each callout (region + badge + leader + label) in one <g id="cN">.
     DO  use rx on rects (rounded) and dashed strokes so regions read as overlays.
     DON'T cross leader lines; DON'T overlap badges; DON'T shrink text below 16px.
@@ -90,8 +90,8 @@
     <!-- callout label in gutter (badge + short name) -->
     <g transform="translate(10,112)">
       <circle cx="14" cy="0" r="13" class="badge"/><text x="14" y="0" class="badgeT">1</text>
-      <text x="34" y="0" class="callTb" dominant-baseline="central">알람 시계</text>
-      <text x="34" y="20" class="callT" dominant-baseline="central">top-left · 항상</text>
+      <text x="34" y="0" class="callTb" dominant-baseline="central">Run timer</text>
+      <text x="34" y="20" class="callT" dominant-baseline="central">top-left · always</text>
     </g>
   </g>
 
@@ -102,8 +102,8 @@
     <g transform="translate(840,100)"><circle r="15" class="badge"/><text class="badgeT">2</text></g>
     <g transform="translate(1490,112)">
       <circle cx="14" cy="0" r="13" class="badge"/><text x="14" y="0" class="badgeT">2</text>
-      <text x="34" y="0" class="callTb" dominant-baseline="central">보스 HP 바</text>
-      <text x="34" y="20" class="callT" dominant-baseline="central">top-center · 보스전</text>
+      <text x="34" y="0" class="callTb" dominant-baseline="central">Boss HP bar</text>
+      <text x="34" y="20" class="callT" dominant-baseline="central">top-center · boss fight</text>
     </g>
   </g>
 
@@ -114,13 +114,13 @@
     <g transform="translate(1158,582)"><circle r="15" class="badge"/><text class="badgeT">3</text></g>
     <g transform="translate(1490,632)">
       <circle cx="14" cy="0" r="13" class="badge"/><text x="14" y="0" class="badgeT">3</text>
-      <text x="34" y="0" class="callTb" dominant-baseline="central">스킬/궁극기 슬롯</text>
-      <text x="34" y="20" class="callT" dominant-baseline="central">bottom · 항상</text>
+      <text x="34" y="0" class="callTb" dominant-baseline="central">Skill/ultimate slots</text>
+      <text x="34" y="20" class="callT" dominant-baseline="central">bottom · always</text>
     </g>
   </g>
 
   <!-- ...repeat <g id="cN"> for every element. Keep numbers sequential and in
        reading order. Then fill the LEGEND TABLE in the markdown:
-       | # | 요소 | 위치 | 표시조건 | 동작/상태 | 데이터 바인딩 | UX 근거 | -->
+       see templates/legend-table.md for the columns. -->
 
 </svg>

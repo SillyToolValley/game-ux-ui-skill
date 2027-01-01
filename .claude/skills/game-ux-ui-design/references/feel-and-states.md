@@ -29,6 +29,28 @@ motion to be understood.
 Ask of every animation: how often does the player see it? Something seen a hundred times an
 hour gets almost no animation. Something seen once a session can take a second.
 
+Rules that motion breaks most often:
+
+- Start the clock on the first drawn frame. Opening a screen for the first time can take over
+  150 ms, long enough to swallow the whole entrance.
+- Animate a value when it **changes**, never on every refresh.
+- Buttons work during an entrance. An exit is shorter than the entrance and releases input at once.
+- A sinking key is state, not decoration: keep it with reduced motion on. No size pulsing on
+  focused or selected items.
+- Stagger list rows by about 30 ms for the first six at most, then show the rest together.
+
+One shipped set, as a starting point: press 80 ms, exit and hover 140, screen or popup in 200,
+emphasis 320, one-off event 600.
+
+## Pressed, selected, disabled
+
+- **Selected looks sunk and coloured.** A raised, neutral key reads as "off". In one game the raised
+  selected key was reported as "pressed and unpressed are the wrong way round".
+- An outline alone does not mark selection on a large coloured key. Change the face.
+- Disabled is a separate face with readable ink, and says why when the reason is not obvious.
+- Locked, empty, and closed are three different states. Give each a word or a symbol.
+- Hover, focus, selected, and disabled can combine. Draw selected plus hovered.
+
 ## Focus and navigation
 
 - Every screen opens with something focused. The default is the action most players want
@@ -52,7 +74,7 @@ Draw these before calling a screen done. The default state is the least informat
 | Lists and grids | Zero items, one item, a full page, more than a page, new-item markers, locked |
 | Shop and upgrades | Cannot afford, already owned, maximum level, sold out, price with seven digits |
 | HUD | Full, critical, zero, buffed and debuffed at once, boss present, objective changed, several notifications at once |
-| Results | Win, loss, draw, new record, nothing earned, level-up during the count |
+| Results | Win, loss, draw, ties, teams, maximum players, new record, nothing earned, level-up during the count |
 | Dialogue | Two-line and maximum-length lines, choices, speaker change, auto-advance |
 
 ## HUD specifics
@@ -67,6 +89,9 @@ Draw these before calling a screen done. The default state is the least informat
   per element by how fast it must be read against how much it should belong to the world
   (Fagerholt and Lorentzon, *Beyond the HUD*, 2009).
 - Never let colour be the only carrier of a critical distinction.
+- A hollow frame can be deliberate: players see through it. To read on both light and dark levels
+  without a fill, outline it dark, light, dark.
+- Mark the player's own slot the same way in the HUD, the round result, and the final result.
 
 ## Implementation gotchas
 

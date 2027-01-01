@@ -1,27 +1,27 @@
-# UX 고찰 엔진 — game UX heuristics & the considerations checklist
+# UX heuristics for game screens
 
-This is the most important reference in the skill — but it is the AI's **thinking tool, not
-the reader's vocabulary**. Use this checklist to *decide* what the UI should do; then write
-the design document in **plain language for a mixed meeting audience** (기획·아트·개발·PM). A design document stuffed
-with "Hodent / Nielsen #1 / diegetic / juice budget / GWT / 역피라미드" is unreadable to the
-people who have to build from it — that is a failing design document, even if every claim is "defensible."
+A checklist for deciding what the UI should do. It is for your reasoning, not the reader's
+vocabulary: the document goes to a mixed team (design, art, engineering, production), and text full
+of "Hodent / Nielsen #1 / diegetic / juice budget / GWT" is unusable to the people who build from it.
 
-> **OUTPUT STYLE (load-bearing).** Reason with the frameworks below; write the document
-> WITHOUT naming them. Every UX claim in the body is a plain Korean sentence — the *decision*
-> and a plain *why* ("적·아군 탄을 색과 모양으로 같이 구분해서 색약인 사람도 안전"), never the
-> framework label ("P6 색 단독 금지(Nielsen #1; Beyond the HUD: meta)"). If you want the
-> grounding on record, list the methodologies **once** in a short "설계 근거(방법론)" appendix —
-> not per claim, not per cell. Cover BOTH halves (can they operate it / will they enjoy it),
-> just say it plainly.
+**Output style.** Write each UX claim as a plain sentence in the document's language: the decision
+and why. Good: "Enemy and friendly bullets differ in both color and shape, so color-blind players
+can tell them apart." Bad: "P6 no color-only (Nielsen #1; Beyond the HUD: meta)". To record your
+grounding, list the frameworks once in a short methodology appendix, not per claim or per cell.
 
-The backbone: **Celia Hodent's *The Gamer's Brain*** (depth, game-specific) +
-**Nielsen's 10 heuristics** (breadth, HCI canon). Non-negotiable order in every UX 고찰:
-**first USABILITY (can the player operate it), then ENGAGE-ABILITY (will they keep
-playing).** Never ship a UX section covering only one half.
+The base is Celia Hodent's *The Gamer's Brain* (game-specific depth) plus Nielsen's 10 heuristics
+(general breadth). Cover usability first (can the player operate it), then engage-ability (will they
+keep playing). A UX section needs both.
 
----
+## Contents
 
-## Part 1 — USABILITY (cite the pillar/heuristic per claim)
+- [Part 1: usability](#part-1-usability) (items 1-7)
+- [Part 2: engage-ability](#part-2-engage-ability) (items 8-10)
+- [Part 3: cross-cutting](#part-3-cross-cutting) (items 11-13)
+- [Writing the UX rationale section](#writing-the-ux-rationale-section)
+- [Methodology table](#methodology-table)
+
+## Part 1: usability
 
 1. **Signs & Feedback** (Hodent; Nielsen #1 visibility of status).
    For *every* player action and state change, specify the feedback = visual + audio +
@@ -46,8 +46,8 @@ playing).** Never ship a UX section covering only one half.
 5. **Minimize workload & errors** (Hodent; Nielsen #3/#5/#6/#9).
    Confirmation on irreversible actions; undo / exit / pause always reachable;
    **recognition over recall** (context-sensitive button prompts, not memorized combos);
-   plain-language error messages stating **problem + solution** ("열쇠가 부족합니다 — 보스를
-   처치해 봉인을 여세요").
+   plain-language error messages stating **problem + solution** ("Not enough keys. Defeat the boss
+   to open the seal.").
 
 6. **HUD type per element** (Fagerholt & Lorentzon, *Beyond the HUD*).
    For each HUD element, classify it **diegetic / meta / spatial / non-diegetic** and
@@ -55,7 +55,7 @@ playing).** Never ship a UX section covering only one half.
    Meta = fiction status w/o world object e.g. screen-edge damage vignette; Spatial = in
    3D space but not fiction e.g. floating waypoint; Non-diegetic = classic 2D overlay.)
 
-7. **READABILITY UNDER CHAOS** — *mandatory for bullet-heaven / survivor-like / heavy-VFX*.
+7. **Readability under chaos**, required for bullet-heaven, survivor-like, and heavy-VFX games.
    (Swink *Game Feel*; Jonasson & Purho "Juice it or Lose it".)
    Define rules that guarantee the player can **always** parse: their character, incoming
    threats, **damage direction**, and pickups — even with hundreds of entities on screen.
@@ -63,7 +63,7 @@ playing).** Never ship a UX section covering only one half.
    contrast; layering/transparency rules; and a **cap on simultaneous screenshake/flash**
    so juice never buries critical signal.
 
-## Part 2 — ENGAGE-ABILITY
+## Part 2: engage-ability
 
 8. **Juice / game feel + a juice budget** (Swink; Jonasson & Purho).
    Specify the feedback stack for core actions (hit-stop, screenshake, particles,
@@ -79,7 +79,7 @@ playing).** Never ship a UX section covering only one half.
     Intended emotional beats; how presence / surprise / meaning are produced and
     reinforced through feedback and pacing.
 
-## Part 3 — Cross-cutting (still part of every UX 고찰)
+## Part 3: cross-cutting
 
 11. **Onboarding / FTUE & information layering** (Hodent GDC 2016; working-memory model).
     A sequenced first-session plan: which mechanics are taught, in what priority order, at
@@ -102,29 +102,31 @@ playing).** Never ship a UX section covering only one half.
     beyond "usable" into fun/immersive (Game Play, Tutorial, Strategy/Challenge,
     Immersion, Coolness).
 
-## Writing the "UX 설계 의도" section (plain language)
+## Writing the UX rationale section
 
-Use the 13 items above as a private checklist so you don't miss anything — then write the
-section in plain Korean, grouped by reader-friendly themes, e.g.:
-- **한눈에 읽히게** (what the player must see instantly; visual priority; 적·탄막이 많아도 보이게)
-- **조작·실수 방지** (clear prompts, confirm/cancel, plain error messages)
-- **재미·손맛** (feedback/연출 on key actions, kept from becoming noise)
-- **첫 플레이 vs 반복** (teach a little at a time; efficient for veterans)
-- **접근성** (색 단독 금지, 자막, 흔들림 토글, 리매핑)
+Use the 13 items as a private checklist, then write the section in plain language under these
+themes:
 
-Each point = the **decision + a plain why**, no framework names in the body. Cover BOTH
-"can they operate it" and "will they keep playing." Close with **"이 화면에서 특히 조심할 점
-top 3~5 + 대응"**, tied to the game's risk register *by description* (not by jargon). Mark a
-genuinely N/A item with its reason rather than padding. Put the methodology names, if at all,
-**once** in the document's "설계 근거(방법론)" appendix.
+- **Readable at a glance**: what the player must see instantly, visual priority, and how key
+  information survives many enemies and projectiles.
+- **Control and error prevention**: clear prompts, confirm/cancel, plain error messages.
+- **Fun and feel**: feedback on key actions, kept from becoming noise.
+- **First play vs repeat play**: teach a little at a time; stay fast for veterans.
+- **Accessibility**: no color-only meaning, subtitles, screen-shake toggle, remapping.
+
+Each point is a decision and its reason. Close with "What to watch on this screen": the top 3-5
+risks and their mitigations, tied to the game's risk register by description. If an item does not
+apply, say why instead of padding.
 
 ---
 
-## Methodology table (for the AI's reasoning + the optional appendix — NEVER inline in the body)
+## Methodology table
+
+For your reasoning and the optional appendix, not for the document body.
 
 | Framework | Use it for | Cite as |
 | --- | --- | --- |
-| **Celia Hodent — *The Gamer's Brain*** (CRC Press, 2017) | The spine of every UX 고찰: Usability pillars (Signs & Feedback, Clarity, Form-follows-function, Consistency, Minimize Workload, Error Prevention) + Engage-ability (Motivation, Emotion, Game Flow) | "Hodent, *The Gamer's Brain*, <pillar>" |
+| **Celia Hodent — *The Gamer's Brain*** (CRC Press, 2017) | The base of every UX review: Usability pillars (Signs & Feedback, Clarity, Form-follows-function, Consistency, Minimize Workload, Error Prevention) + Engage-ability (Motivation, Emotion, Game Flow) | "Hodent, *The Gamer's Brain*, <pillar>" |
 | **Nielsen's 10 Usability Heuristics for games** (NN/g) | Trusted HCI vocabulary for menu/HUD/settings flows | "Nielsen #\<n\>" |
 | **Pinelle game usability heuristics** (CHI 2008) | Concrete failure modes (camera/FOV, unresponsive/unremappable controls, unskippable content, hidden status, micromanagement) | "Pinelle et al. 2008, #\<item\>" |
 | **Desurvire PLAY / HEP** (HCII 2009 / CHI 2004) | Beyond usable → fun/immersive (Game Play, Tutorial, Strategy/Challenge, Immersion, Coolness) | "Desurvire PLAY: <category>" |

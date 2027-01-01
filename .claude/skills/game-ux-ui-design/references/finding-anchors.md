@@ -62,6 +62,6 @@ When the user has not supplied one, offer a short choice, not a survey:
 > send any shot of it you are entitled to use?
 
 Say when a candidate comes from memory. If the user cannot provide a capture, work from an
-anchor they can provide before you work from none; if there is truly no image, say that the
-comparison step will be weaker and proceed with the written anatomy of the screen as you
-recall it, marked as recalled.
+anchor they can provide before you work from none; if there is truly no image, follow "No image
+to be had?" in `SKILL.md`. What you recall of a screen may inspire the plan, marked as recalled, but
+it is not a measurement.

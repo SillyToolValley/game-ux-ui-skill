@@ -10,8 +10,7 @@ ui_design/build/
 ui_design/analysis/
 
 # Local legacy worked-example output (including third-party research captures) is intentionally not redistributed.
-.claude/skills/game-ux-ui-design/examples/lucid-dawn/
-.claude/skills/game-ui-spec/
+.claude/skills/*/examples/lucid-dawn/
 
 # Project-specific generated specifications stay local unless explicitly curated for publication.
 deliverables/

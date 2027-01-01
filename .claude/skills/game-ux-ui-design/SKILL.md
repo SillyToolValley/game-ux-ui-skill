@@ -1,150 +1,163 @@
 ---
 name: game-ux-ui-design
 description: >-
-  Design and build game UI that reaches the quality of shipped games: HUDs, menus, inventory,
-  shop, results, settings, and any other game screen, in HTML or in an engine. Anchors each
-  screen on one shipped game's screen, builds at full fidelity, and iterates by comparing
-  screenshots against that anchor. Use whenever the user asks to design, mock up, build,
-  restyle, or critique a game screen or HUD, or hands over a game screenshot as a reference.
-  Also covers game UI specifications, wireframes, and engine handoff documents on request.
-  Not for non-game product UI.
+  Designs, builds, restyles, and critiques game UI: HUDs, menus, lobby, inventory, shop,
+  results, settings, and any other game screen, in HTML or inside an engine (Unity, Godot,
+  Unreal). Anchors new screens on one shipped game's screen, carries an existing game's UI
+  through a visual overhaul screen by screen, and verifies the result in the running game:
+  states, focus, localisation, contrast. Use whenever the user asks to design, mock up, build,
+  restyle, overhaul, or review a game screen or HUD, says a game's UI looks cheap or
+  inconsistent, or hands over a game screenshot as a reference. Not for non-game product UI.
+  For written specs, wireframes, or handoff documents use game-ui-spec.
 ---
 
 # game-ux-ui-design
 
-A screen built from one strong shipped reference beats a screen built from a blend of many
-references and a long specification. A screenshot of a shipped game carries hundreds of
-decisions that were tuned together: proportion, density, type rhythm, material, where the eye
-lands. Averaging several references, or translating them into abstract contracts first, throws
-that coupling away and what comes back is plausible and generic.
+Game UI gets good by being looked at: next to a strong reference, in the running game, in its
+worst state. This skill is three loops around that. Take the smallest one that fits.
 
-So the default path is short: pick one anchor, read it closely, build the real thing, look at
-the render next to the anchor, fix, repeat.
-
-## Pick the smallest path that fits
-
-| The user wants | Do |
+| The user has | Do |
 | --- | --- |
-| A screen or HUD designed or built | The anchor loop below |
-| An existing screen reviewed or improved | Steps 4–5 of the loop against an anchor, or a critique with `references/game-ui-tells.md` |
-| A spec, design document, flow prototype, approval trail, or engine handoff | The anchor loop first if the screen does not exist yet, then `references/spec-pipeline.md` |
-| A reverse-engineered description of screenshots or video | `references/spec-pipeline.md`, OBSERVE stage |
+| No look yet, or one new screen in a new game | **A. Anchor loop** |
+| A game whose UI needs a new look, not chosen yet | **B. Overhaul** — read `references/overhaul.md` first |
+| A game with at least one finished screen in the look it wants, and another screen to build or redo | **Match it**: only "Matching a finished screen" in `references/overhaul.md`. Touch that one screen: no change to shared materials or other screens, no new directions, no concept art, no outside anchor. Then C |
+| A screen to review | Capture it, then critique it with step 4 of A, against an anchor if there is one and the brief if not, then C |
+| A small fix ("move this", "it overflows", "hard to read") | Measure or capture the fault, fix it, repeat the same check. From C take only what the change touches |
+| A request for a spec, wireframe set, or handoff | The `game-ui-spec` skill, after the screen exists |
 
-Do not run the spec pipeline to make a screen look good. It records decisions; it does not
-make them.
+## Rules that hold in every path
 
-## The anchor loop
+1. **Do what was said, in the place that already exists.** When the user names a structure,
+   build that structure. Look for an existing row, panel, or part that can carry the change
+   before adding a new layer, sub-tab, or style.
+2. **A reskin is not a redesign.** If the target picture has a different layout, swapping
+   sprites and materials under the old layout will be rejected. Say which one you are doing.
+3. **Take away before you add.** For a crowded or small screen: is this needed here, must it
+   always be visible, can it stack? Only then consider a second layout.
+4. **Raised means pressable, and one accent means "next action" or "selected".** Titles,
+   values, and info are flat or recessed. Do not label what the selection already shows.
+5. **The style reference is the game as it looks today.** Not old captures, not dead concepts.
+6. **The user picks the direction and confirms the first screen.** Show pictures, not
+   descriptions. After that, show each finished screen and keep going; wait for a yes on every
+   screen only if the user asked for that.
+7. **Say what was not checked.** A capture you did not take, a language you did not run, a
+   device you do not have.
 
-### 1. Brief — five lines, no more
+## A. Anchor loop — new screens
 
-Game and its fiction in one sentence. The screen and the one thing the player does on it.
-Platform, input, and viewing distance. Engine or medium of the build. What the user already
-decided. If one of these is missing and it changes the result, ask once; otherwise assume and
-say so.
+**1. Brief.** The game's fiction in a sentence; the screen and the one thing the player does on
+it; platform, input, viewing distance; engine; what is already decided. Ask once if a missing
+answer changes the result, otherwise assume and say so. Then classify, because it sets how loud
+the design may be: **operate** (in-play HUD: restraint, the game is the picture), **manage**
+(inventory, shop, settings: density and scan speed), **experience** (title, rewards, results:
+commit to the fantasy).
 
-Classify the screen, because it sets how loud the design may be:
+**2. Anchor.** One screenshot of one shipped game's screen that does the same job at the quality
+you want. If the user gave none, propose two or three by game and screen, recommend one, and ask
+them to capture it. One hero; at most two supports that each fill one named gap. Choosing,
+reading, and capture rules: `references/anchor-workflow.md`, `references/finding-anchors.md`.
 
-- **Operate** — in-play HUD, combat overlays. Restraint. The game is the picture; the UI
-  borders it.
-- **Manage** — inventory, shop, skills, map, settings. Density and scan speed.
-- **Experience** — title, rewards, results, level-up, story beats. Commit to the fantasy.
-
-### 2. Anchor — one hero per screen
-
-The hero anchor is one screenshot of one shipped game's screen that does the same job as
-yours, at the quality you want. If the user supplied one, use it. If not, propose two or three
-candidates by game and screen, say what each would give, recommend one, and ask the user to
-capture it. `references/finding-anchors.md` covers how to choose, where to look, and what you
-may and may not do with gallery sites.
-
-```bash
-ui-ref anchor add captures/hades-boon.png --screen level-up --game "Hades" \
-  --source-url "<where it came from>" --capture own-capture
-```
-
-One hero. A second image is allowed only as a support that fills one named gap
-(`--role support --borrow "rarity frame treatment"`), at most two. If you want a third, the
-hero is wrong: change it.
-
-Without the CLI, do the same by hand: one image, one folder, the anatomy file below.
-
-### 3. Read — fill in `ANATOMY.md` from the pixels
-
-`anchor add` writes `ui_anchor/<screen>/ANATOMY.md` and, when the browser extra is installed,
-extracts the real palette. Open the anchor image and fill the file in. Measure: region sizes
-as a share of the screen, type sizes in pixels, the number of distinct sizes, the accent's
-share of the frame, corner radii, stroke weights. Then state why it works, as mechanisms tied
-to visible features.
-
-Then translate. **Keep** structure and mechanisms: proportions, hierarchy, density, rhythm,
-the way states are shown. **Change** identity: palette, typeface, material, ornament, icons,
-all content. Your game's palette and materials come from its own fiction, not from the anchor.
-**Drop** what only the anchor's game needs.
-
-End with the plan: four to six named colours with roles, type roles, an ASCII layout at your
-proportions, the one place the design spends its boldness. Ask whether this plan would fit any
-similar game unchanged. If it would, it is a default, not a choice; revise.
-`references/anchor-workflow.md` has a worked example and the common misreadings.
-
-### 4. Build — the real screen, at full fidelity
-
-Build in the medium the user asked for. If none was named, a single HTML file is the fastest
-thing to iterate on and screenshot. Use real content from the game: real item names, real
-numbers at their largest plausible width, real states. No grey boxes, no lorem ipsum.
-
-Before building, read `references/game-ui-tells.md` once. It lists what model-made game UI
-converges on. Each item is a default, not a rule: the anchor and the brief win.
-
-Use `references/platform-numbers.md` for text size, safe area, and target size floors, and
-`references/feel-and-states.md` for timing, focus, and state behaviour.
-
-### 5. Compare — look at the render, next to the anchor
+**No image to be had?** Then this whole loop runs against the brief. Skip `anchor add` and the
+anatomy, and never write down pixel values from memory. In step 3 write the plan only. In step 4 take
+plain captures (`ui-ref shot build.html --out round-1.png`), judge each against the brief and
+`references/game-ui-tells.md` with the nine lenses, and compare it with your previous capture
+instead of an anchor. If three rounds do not get there, the plan is wrong: rewrite it. Say in the
+handover that there was no reference.
 
 ```bash
-ui-ref shot build/level-up.html --screen level-up      # screenshot + start a round
-ui-ref compare captures/unity-levelup.png --screen level-up   # or bring an engine capture
-ui-ref audit build/level-up.html --platform tv         # floors: text, contrast, safe area
+ui-ref anchor add captures/hades-boon.png --screen level-up --game "Hades" --capture own-capture
+ui-ref anchor add captures/other.png --screen level-up --role support --borrow "how a locked card looks"
 ```
 
-Each round writes `compare.html` (side by side, squint, values, guides, overlay) and a
-`critique.md` with nine lenses. Look at both images. Fill in the critique with what you see,
-pick the top three gaps, fix them together, and run the next round.
+**3. Read, plan, build.** Fill in `ui_anchor/<screen>/ANATOMY.md` with measurements: region
+shares, type sizes, accent share, how states differ. **Keep** proportion, hierarchy, density,
+state logic. **Change** palette, type, material, icons, all content, from your game's fiction.
+**Drop** what only the anchor's game needs. Write the plan in a few lines: four to six named
+colours with roles, type roles, an ASCII layout, the one place the boldness goes. If the plan
+would fit any similar game unchanged, revise it. Then read `references/game-ui-tells.md` and
+build the real screen with real names, awkward real numbers, and real states, in the medium the
+user asked for (a single HTML file if none was named).
 
-- Judge at the size and distance the screen ships at.
-- If you can delegate, have a fresh reviewer who has not seen your reasoning compare the two
-  images. Authors grade their own work generously.
-- `audit` checks floors only. A pass means nothing is broken; it does not mean the screen is
-  good. Report what it did not assess.
-- Three rounds is the usual cap. If the screen is still below the anchor after three, the
-  anchor or the plan is wrong. Go back to step 2 or 3 instead of polishing.
-- Closing the gap means matching the anchor's level of finish and clarity, not its look. A
-  candidate that could be mistaken for the anchor's game has failed lens nine.
+**4. Compare.** Put the render beside the anchor and look at both.
 
-Show the user the latest candidate beside the anchor, state which gaps remain, and say what
-was not assessed.
+```bash
+ui-ref shot build/level-up.html --screen level-up            # HTML build
+ui-ref compare captures/unity-levelup.png --screen level-up  # engine capture
+```
+
+- Open `compare.html` at the size and distance the game is played at, and fill in the
+  `critique.md` beside it. Without the CLI, use the nine lenses in `references/anchor-workflow.md`.
+- Critique by eye **first**, then run `ui-ref audit` or `measure`. Tool output read first
+  narrows what you see.
+- List **up to three** gaps, each tied to a crop or a number. Zero is a valid answer. Models
+  asked for faults on a clean screen invent them; do not fill a quota.
+- Fix them in one batch, then ask one question: is this round closer to the anchor's finish than
+  the last one? If not, go back. **Ship the best round, not the latest.**
+- A fresh reviewer who has not seen your reasoning may make this comparison, once per round.
+- Stop after three rounds. If it is still short, the anchor or the plan is wrong: return to 2.
+- Matching means finish and clarity. If it could be mistaken for another company's game, it fails.
+
+Then run C.
+
+## B. Overhaul — a game that already has a UI
+
+`references/overhaul.md` has the detail and the mistakes behind it. The order:
+
+1. **Inventory.** Capture every screen today, in play. Mark each keep, cut, or redo. Settle
+   whether a feature survives before styling it.
+2. **Direction.** Three material directions, each on the same three contrasting views (HUD,
+   hub, parts kit). The user picks one. Take colour from several of the game's own levels.
+3. **Decision table.** For each concept: element, what the game has now, follow or reject, why.
+   Generated concepts invent features and redraw logos; list what was invented.
+4. **Parts bench.** Build every part and state once in the engine, beside the concept kit.
+5. **One screen to the end.** Recompose it to the concept, show concept, before, and after, get
+   a yes. This screen is now the anchor for the rest.
+6. **Roll out.** Swap shared materials everywhere, then recompose screen by screen, each one
+   compared side by side with the finished screen. The swap alone is not the overhaul.
+7. **C on every screen**, then retire the old look: archive dead concepts, and remove an asset
+   only once nothing refers to it and the user agrees.
+
+## C. Check it where it runs
+
+`references/verify-in-engine.md` has the procedures. An HTML mock-up can pass the parts that apply to
+it; call it a finished mock-up, not a finished screen. Before calling a screen in the game done:
+
+- **Live capture.** From the running game with real data, not an edit-mode prefab or a mock.
+- **States.** The stressed ones this screen can reach: zero, full, longest name, highest number,
+  locked, error, most players, ties. `references/feel-and-states.md`.
+- **Real input.** Click through the actual event path, walk focus with a pad, press back
+  everywhere. Every screen can be left, and closing it brings back what was underneath.
+- **Languages.** The ones the game ships, longest first, with the largest dynamic values.
+  `references/text-and-localisation.md`.
+- **Pixels.** Text height and contrast measured on native-size crops, over the brightest and
+  darkest level: `ui-ref measure capture.png --box x,y,w,h --platform handheld`. Floors:
+  `references/platform-numbers.md`.
+
+Hand over what exists of concept or anchor, before, and after in one sheet, plus the list of what
+was not checked.
 
 ## Ground rules
 
-- Anchors are for study. Keep the source with every capture, never ship or redistribute
-  another game's assets, logos, fonts, or character art, and never reproduce a screen closely
-  enough to be taken for the original.
-- Respect each reference site's terms and robots rules. Game UI Database disallows AI agents
-  and AI training in its robots.txt: do not fetch it or feed its images to a model. The user
-  can browse it to discover which game to study, then capture that screen themselves. Details
-  in `references/finding-anchors.md`.
-- Report honestly. Say which checks ran, which did not, and where the candidate still falls
-  short of the anchor.
-- The user's direction outranks every default in this skill.
+- Anchors are for study. Record the source, never ship or redistribute another game's assets,
+  and never reproduce a screen closely enough to be taken for the original.
+- Respect each site's terms and robots rules. Game UI Database bars AI agents: do not fetch it
+  or feed its images to a model. The user can browse it to choose what to capture.
+- The user's direction outranks every default here.
 
-## Files
+## References
 
-- `references/anchor-workflow.md` — choosing, reading, and translating an anchor; worked example.
-- `references/finding-anchors.md` — where to find anchors, how to capture them, site terms.
-- `references/game-ui-tells.md` — what generated game UI converges on, and the alternatives.
-- `references/platform-numbers.md` — text size, safe area, contrast, target floors with sources.
-- `references/feel-and-states.md` — timing, feedback, focus, and state behaviour.
-- `references/ux-heuristics.md`, `references/screen-exemplars.md` — reasoning aids for UX
-  rationale; the exemplars are roguelite-leaning, do not transplant them to other genres.
-- `references/spec-pipeline.md` — optional contracts, wireframes, prototype, and engine handoff,
-  with `design-structure.md`, `annotated-wireframe-svg.md`, `engine-binding.md`,
-  `ui-ref-cli.md`, `art-concept-imagegen.md`, and `templates/`.
+| File | Read when |
+| --- | --- |
+| `references/overhaul.md` | Changing an existing game's UI, or matching a finished screen of it |
+| `references/anchor-workflow.md` | Choosing, reading, and translating an anchor |
+| `references/finding-anchors.md` | The user has no reference image |
+| `references/concept-art.md` | Generating or reading UI concept images |
+| `references/game-ui-tells.md` | Before building anything |
+| `references/feel-and-states.md` | Timing, press and selected states, focus, HUD behaviour |
+| `references/text-and-localisation.md` | Any screen that ships in more than one language |
+| `references/platform-numbers.md` | Text size, contrast, safe area, touch floors, with sources |
+| `references/verify-in-engine.md` | Capturing and testing in the running game |
+| `references/unity-ugui.md` | The project uses Unity uGUI or TextMesh Pro |
+
+The `ui-ref` CLI is optional. Without it, keep one anchor image and your notes in a folder, put
+the two images side by side yourself, and measure crops in any image tool.

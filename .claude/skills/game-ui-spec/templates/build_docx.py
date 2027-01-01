@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a UX/UI 디자인 문서 (markdown) to an EDITABLE landscape Word doc (.docx).
+"""Render a UX/UI design document (markdown) to an EDITABLE landscape Word doc (.docx).
 
 For when meeting participants need to edit the design document themselves (Word / Google Docs),
 not just read a PDF. Markdown stays the source; this is the editable share format.
@@ -252,7 +252,7 @@ def emit_image(doc, src_abs, alt=""):
                 paragraph.italic = True
                 return
     if not os.path.exists(src_abs):
-        doc.add_paragraph(f"[이미지 없음: {os.path.basename(src_abs)}]"); return
+        doc.add_paragraph(f"[Image not found: {os.path.basename(src_abs)}]"); return
     p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     normalized = src_abs.replace('\\', '/').lower()
     wire = original_svg or '/wireframes/' in normalized or 'wireframe' in alt.lower()

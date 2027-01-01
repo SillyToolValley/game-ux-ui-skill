@@ -31,28 +31,30 @@ ROUND_SOFT_CAP = 3
 CAPTURE_KINDS = ("own-capture", "press-kit", "store-page", "trailer-frame", "other")
 BROWSER_ENV = "UI_REF_BROWSER_PATH"
 
-# Floors, not targets. Text heights are CSS px at a 1080-line canvas and scale with viewport
-# height, except "handheld" and "mobile", which are absolute. Sources are listed in the skill's
-# references/platform-numbers.md together with their verification status.
+# Floors, not targets. Text sizes are CSS font px at the preset's own viewport height and scale
+# from there, except "mobile", which is absolute. Handheld programmes specify rendered character
+# height, about three quarters of the font size, so those numbers are raised by a third; "tiers"
+# holds the requirement at other capture heights. Sources: references/platform-numbers.md.
 PLATFORMS: dict[str, dict[str, Any]] = {
     "tv": {
         "label": "Console / TV (10-foot)",
         "viewport": (1920, 1080), "min_text": 26, "warn_text": 28, "scale_text": True,
-        "safe": 0.05, "min_target": 0, "needs_focus": True,
+        "safe": 0.05, "min_target": 0, "needs_focus": True, "large_text": 52,
     },
     "desktop": {
         "label": "PC (desk distance)",
         "viewport": (1920, 1080), "min_text": 18, "warn_text": 20, "scale_text": True,
-        "safe": 0.0, "min_target": 0, "needs_focus": False,
+        "safe": 0.0, "min_target": 0, "needs_focus": False, "large_text": 36,
     },
     "handheld": {
-        "label": "Handheld PC (1280x800, 30 cm)",
-        "viewport": (1280, 800), "min_text": 9, "warn_text": 12, "scale_text": False,
+        "label": "Handheld PC (30 cm)",
+        "viewport": (1280, 800), "min_text": 12, "warn_text": 16, "scale_text": True,
+        "tiers": {720: (12, 16), 1080: (19, 24)},
         "safe": 0.0, "min_target": 0, "needs_focus": True,
     },
     "mobile": {
         "label": "Phone (touch)",
-        "viewport": (390, 844), "min_text": 11, "warn_text": 14, "scale_text": False,
+        "viewport": (390, 844), "min_text": 11, "warn_text": 17, "scale_text": False,
         "safe": 0.04, "min_target": 44, "needs_focus": False,
     },
 }
@@ -104,8 +106,8 @@ def parse_viewport(value: str) -> tuple[int, int]:
 
 def next_round(folder: Path) -> tuple[int, Path]:
     rounds = folder / "rounds"
-    # A round exists once its record is written; a bare folder holding a fresh screenshot does not count.
-    existing = [int(p.name) for p in rounds.iterdir() if p.name.isdigit() and (p / "round.json").exists()] if rounds.exists() else []
+    # Any file in a numbered folder reserves it, so a round that lost its record is not overwritten.
+    existing = [int(p.name) for p in rounds.iterdir() if p.name.isdigit() and p.is_dir() and any(p.iterdir())] if rounds.exists() else []
     number = max(existing, default=0) + 1
     return number, rounds / f"{number:02d}"
 
@@ -231,7 +233,15 @@ def extract_palette(image: Path) -> dict[str, Any] | None:
 # anchor add / show
 # --------------------------------------------------------------------------------------
 
-def anatomy_template(screen: str, game: str, hero_name: str, dims: tuple[int, int] | None, palette: dict[str, Any] | None) -> str:
+def anatomy_template(screen: str, game: str, hero_name: str, dims: tuple[int, int] | None, palette: dict[str, Any] | None,
+                     own_game: bool = False) -> str:
+    if own_game:
+        look, ruling = "Keep", "Same game, same look"
+        translation = ("This anchor is a finished screen of the same game. Keep its look and its parts; change only what the new\n"
+                       "screen's job needs. For every element of the new screen, name the part here that already has its job.")
+    else:
+        look, ruling = "Change", "Ours comes from our fiction"
+        translation = "Keep structure and mechanisms. Change everything that carries the anchor's identity."
     size = f"{dims[0]}x{dims[1]}" if dims else "unknown — measure it"
     if palette:
         dominant = ", ".join(f"`{c['hex']}` {c['share']}%" for c in palette.get("dominant", []))
@@ -284,17 +294,17 @@ Three to five mechanisms. Each names a visible feature and the player problem it
 
 ## 4. Translation — keep, change, drop
 
-Keep structure and mechanisms. Change everything that carries the anchor's identity.
+{translation}
 
 | Aspect | Anchor does | We do | K/C/D | Why |
 | --- | --- | --- | --- | --- |
 | Layout proportions | TODO | TODO | Keep | TODO |
 | Information hierarchy | TODO | TODO | Keep | TODO |
 | Density and spacing rhythm | TODO | TODO | Keep | TODO |
-| Palette | TODO | TODO | Change | Ours comes from our fiction |
-| Typeface | TODO | TODO | Change | TODO |
-| Material and ornament | TODO | TODO | Change | TODO |
-| Iconography | TODO | TODO | Change | Original art only |
+| Palette | TODO | TODO | {look} | {ruling} |
+| Typeface | TODO | TODO | {look} | {ruling} |
+| Material and ornament | TODO | TODO | {look} | {ruling} |
+| Iconography | TODO | TODO | {look} | {ruling} |
 | Content and labels | TODO | TODO | Change | Our real game data |
 | TODO anchor-specific feature | TODO | — | Drop | TODO |
 
@@ -314,11 +324,17 @@ TODO
 """
 
 
-def critique_template(screen: str, number: int, game: str) -> str:
+def critique_template(screen: str, number: int, game: str, previous: bool = True) -> str:
+    if number == 1:
+        against = "First round: nothing to compare."
+    elif previous:
+        against = f"Is this closer to the anchor than round {number - 1:02d}? Use the Previous toggle. yes / no / same:"
+    else:
+        against = f"The image of round {number - 1:02d} is missing, so this was not compared."
     return f"""# Round {number:02d} critique — {screen}
 
 Open `compare.html`. Judge the candidate against the anchor ({game or 'anchor'}) at the size it
-ships at. Record what you see, then fix the top three and run another round.
+ships at, before you run `audit` or `measure`. Record what you see.
 
 | # | Lens | Anchor | Candidate | Verdict | Fix |
 | --- | --- | --- | --- | --- | --- |
@@ -334,15 +350,22 @@ ships at. Record what you see, then fix the top three and run another round.
 
 Verdict is one of: `matches bar`, `below bar`, `not assessed`.
 
-## Top three fixes for the next round
+## Fixes for the next round
 
-1.
-2.
-3.
+Up to three. Each names a crop or a number that shows the problem. None is a valid answer: do not
+invent a fault to fill the list.
+
+-
+
+## Against the previous round
+
+{against}
+
+Best round so far:
 
 ## Outcome
 
-One of: **ship** · **another round** · **wrong anchor or wrong plan** (go back to ANATOMY.md
+Ship the best round, not the latest. One of: **ship** · **another round** · **wrong anchor or wrong plan** (go back to ANATOMY.md
 instead of polishing).
 """
 
@@ -409,6 +432,7 @@ def command_anchor_add(args: argparse.Namespace) -> int:
         "game": args.game or "",
         "source_url": args.source_url or "",
         "capture": args.capture,
+        "own_game": args.own_game,
         "note": args.note or "",
         "sha256": cli.file_sha256(destination),
         "width": dims[0] if dims else None,
@@ -428,7 +452,7 @@ def command_anchor_add(args: argparse.Namespace) -> int:
     if args.role == "hero" and (not anatomy.exists() or args.force):
         if anatomy.exists():
             shutil.copyfile(anatomy, folder / "ANATOMY.previous.md")
-        cli.write_text(anatomy, anatomy_template(folder.name, args.game or "", filename, dims, palette))
+        cli.write_text(anatomy, anatomy_template(folder.name, args.game or "", filename, dims, palette, args.own_game))
 
     print(f"Registered {args.role} anchor for {folder.name}: {cli.rel_to_root(root, destination)}")
     if dims:
@@ -439,7 +463,7 @@ def command_anchor_add(args: argparse.Namespace) -> int:
             print("Accents:  " + ", ".join(f"{c['hex']} {c['share']}%" for c in palette["accents"]))
     elif palette_note:
         print(palette_note)
-    if not args.source_url:
+    if not args.source_url and not args.own_game:
         print("Note: no --source-url recorded. Add where this capture came from before sharing the work.")
     if args.role == "hero":
         print(f"Next: fill in {cli.rel_to_root(root, anatomy)} from the image, then build.")
@@ -516,14 +540,16 @@ figcaption{color:var(--dim);font-size:12px;margin-bottom:6px;display:flex;justif
 .frame img{display:block;width:100%;height:auto}
 .is-overlay .stage{grid-template-columns:1fr}
 .is-overlay figure.a{display:none}
-.is-overlay figure.b .under{display:block}
-.under{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
-.is-overlay figure.b .top{position:relative;opacity:var(--mix,.5)}
+.frame img.under{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.is-overlay figure.b .frame img.under{display:block}
+.is-overlay figure.b .top,.is-overlay figure.b .prev{position:relative;opacity:var(--mix,.5)}
 body.is-squint .frame img{filter:blur(var(--blur,10px))}
 body.is-values .frame img{filter:grayscale(1) contrast(1.1)}
 body.is-squint.is-values .frame img{filter:grayscale(1) blur(var(--blur,10px))}
 .guides{position:absolute;inset:0;pointer-events:none;display:none}
 body.is-guides .guides{display:block}
+.frame img.prev{display:none}body.is-previous .frame img.prev{display:block}body.is-previous .frame img.top{display:none}
+.was{display:none}body.is-previous .was{display:inline}body.is-previous figure.b .now{display:none}
 .guides i{position:absolute;border:1px dashed rgba(255,180,84,.9)}
 .guides .safe{inset:5%}.guides .action{inset:3.5%;border-color:rgba(120,200,255,.7)}
 .guides .v1,.guides .v2{top:0;bottom:0;border-width:0 0 0 1px;border-color:rgba(255,255,255,.35)}
@@ -559,7 +585,12 @@ def _swatches(palette: dict[str, Any] | None) -> str:
 
 
 def compare_html(title: str, anchor_src: str, candidate_src: str, anchor_label: str, candidate_label: str,
-                 anchor_palette: dict[str, Any] | None, candidate_palette: dict[str, Any] | None, footer: str) -> str:
+                 anchor_palette: dict[str, Any] | None, candidate_palette: dict[str, Any] | None, footer: str,
+                 previous_src: str | None = None) -> str:
+    previous_toggle = '<label class="t"><input type="checkbox" data-toggle="previous">Previous</label>' if previous_src else ""
+    previous = f'<img class="prev" src="{escape(previous_src, quote=True)}" alt="Previous round">' if previous_src else ""
+    previous_caption = '<span class="was">Previous round</span>' if previous_src else ""
+    previous_help = "<b>Previous</b> shows the last round in the candidate's place." if previous_src else ""
     guides = '<div class="guides"><i class="safe"></i><i class="action"></i><i class="v1"></i><i class="v2"></i><i class="h1"></i><i class="h2"></i><i class="c"></i></div>'
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -572,18 +603,19 @@ def compare_html(title: str, anchor_src: str, candidate_src: str, anchor_label: 
   <div class="group"><button data-mode="side" aria-pressed="true">Side by side</button><button data-mode="stack" aria-pressed="false">Stacked</button><button data-mode="overlay" aria-pressed="false">Overlay</button><button id="flicker" aria-pressed="false">Flicker</button></div>
   <div class="group"><label>Mix <input id="mix" type="range" min="0" max="100" value="50"></label></div>
   <div class="group"><label class="t"><input type="checkbox" data-toggle="squint">Squint</label><label>Blur <input id="blur" type="range" min="2" max="30" value="10"></label></div>
-  <div class="group"><label class="t"><input type="checkbox" data-toggle="values">Values</label><label class="t"><input type="checkbox" data-toggle="guides">Guides</label></div>
+  <div class="group"><label class="t"><input type="checkbox" data-toggle="values">Values</label><label class="t"><input type="checkbox" data-toggle="guides">Guides</label>{previous_toggle}</div>
 </header>
 <main>
   <div class="stage">
     <figure class="a"><figcaption><span>Anchor — {escape(anchor_label)}{_swatches(anchor_palette)}</span></figcaption>
       <div class="frame"><img src="{escape(anchor_src, quote=True)}" alt="Anchor">{guides}</div></figure>
-    <figure class="b"><figcaption><span>Candidate — {escape(candidate_label)}{_swatches(candidate_palette)}</span></figcaption>
-      <div class="frame"><img class="under" src="{escape(anchor_src, quote=True)}" alt=""><img class="top" src="{escape(candidate_src, quote=True)}" alt="Candidate">{guides}</div></figure>
+    <figure class="b"><figcaption><span class="now">Candidate — {escape(candidate_label)}{_swatches(candidate_palette)}</span>{previous_caption}</figcaption>
+      <div class="frame"><img class="under" src="{escape(anchor_src, quote=True)}" alt=""><img class="top" src="{escape(candidate_src, quote=True)}" alt="Candidate">{previous}{guides}</div></figure>
   </div>
   <p class="meta"><b>Squint</b> blurs both: compare the big shapes and where the eye lands. <b>Values</b> removes colour: the reading order must survive.
   <b>Guides</b> draws the 90% title-safe box (amber), 93% action-safe box (blue), thirds, and the centre 30% that a gameplay HUD keeps clear (red).
-  <b>Overlay/Flicker</b> stretches the anchor under the candidate to compare proportions, not to trace it.</p>
+  <b>Overlay/Flicker</b> stretches the anchor under the candidate to compare proportions, not to trace it.
+  {previous_help}</p>
   <p class="meta">{footer}</p>
 </main>
 <script>{_COMPARE_JS}</script>
@@ -598,14 +630,28 @@ def _safe_palette(image: Path) -> dict[str, Any] | None:
         return None
 
 
-def start_round(root: Path, folder: Path, candidate: Path, note: str = "") -> tuple[int, Path]:
+def _previous_candidate(folder: Path, number: int) -> str | None:
+    if number < 2:
+        return None
+    previous = folder / "rounds" / f"{number - 1:02d}"
+    try:
+        name = json.loads((previous / "round.json").read_text(encoding="utf-8"))["candidate"]
+        if _cli().image_dimensions(previous / name):
+            return f"../{number - 1:02d}/{name}"
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    print(f"Note: round {number - 1:02d} has no readable candidate image, so the sheet has no Previous toggle.")
+    return None
+
+
+def start_round(root: Path, folder: Path, candidate: Path, note: str = "", slot: tuple[int, Path] | None = None) -> tuple[int, Path]:
     cli = _cli()
     meta = load_anchor(folder)
     hero = meta.get("hero") or {}
     hero_path = folder / str(hero.get("file"))
     if not hero_path.is_file():
         raise SystemExit(f"Hero image is missing: {hero_path}")
-    number, round_dir = next_round(folder)
+    number, round_dir = slot or next_round(folder)
     round_dir.mkdir(parents=True, exist_ok=True)
     suffix = candidate.suffix.lower() or ".png"
     stored = round_dir / f"candidate{suffix}"
@@ -619,16 +665,17 @@ def start_round(root: Path, folder: Path, candidate: Path, note: str = "") -> tu
         notes.append(f"Aspect ratios differ (anchor {hero_dims[0]}x{hero_dims[1]}, candidate {dims[0]}x{dims[1]}); overlay will distort.")
     footer = (f"Round {number:02d} · anchor sha256 <code>{escape(str(hero.get('sha256', ''))[:12])}</code> · "
               f"candidate sha256 <code>{cli.file_sha256(stored)[:12]}</code>. " + escape(" ".join(notes)))
+    previous = _previous_candidate(folder, number)
     html = compare_html(
         f"{folder.name} — round {number:02d}", f"../../{hero.get('file')}", stored.name,
         f"{hero.get('game') or hero.get('file')} ({hero_dims[0]}x{hero_dims[1]})",
         f"round {number:02d}" + (f" ({dims[0]}x{dims[1]})" if dims else ""),
-        hero.get("palette"), palette, footer,
+        hero.get("palette"), palette, footer, previous,
     )
     cli.write_text(round_dir / "compare.html", html)
     critique = round_dir / "critique.md"
     if not critique.exists():
-        cli.write_text(critique, critique_template(folder.name, number, str(hero.get("game") or "")))
+        cli.write_text(critique, critique_template(folder.name, number, str(hero.get("game") or ""), previous is not None))
     cli.write_json(round_dir / "round.json", {
         "round": number, "created_at": cli.now_iso(), "candidate": stored.name,
         "candidate_sha256": cli.file_sha256(stored), "width": dims[0] if dims else None,
@@ -666,9 +713,10 @@ def command_shot(args: argparse.Namespace) -> int:
             viewport = (width, height)
     viewport = viewport or (1920, 1080)
     out = cli.resolve_under_root(root, args.out) if args.out else None
+    slot = None
     if folder is not None and out is None:
-        _, round_dir = next_round(folder)
-        out = round_dir / "candidate.png"
+        slot = next_round(folder)
+        out = slot[1] / "candidate.png"
     assert out is not None
     try:
         take_screenshot(url, out, viewport, args.wait, args.selector, args.scale)
@@ -676,7 +724,7 @@ def command_shot(args: argparse.Namespace) -> int:
         raise SystemExit(str(exc))
     print(f"Screenshot {viewport[0]}x{viewport[1]}: {cli.rel_to_root(root, out)}")
     if folder is not None:
-        start_round(root, folder, out, note=f"shot {args.target}")
+        start_round(root, folder, out, note=f"shot {args.target}", slot=slot)
     return 0
 
 
@@ -709,8 +757,17 @@ def command_compare(args: argparse.Namespace) -> int:
 # audit — deterministic floor checks on an HTML build
 # --------------------------------------------------------------------------------------
 
+# True inside the usual "for screen readers only" pattern: a box of about one pixel, taken out of the
+# layout, that hides what does not fit. A label squeezed to nothing by accident is not one.
+_UNSEEN_JS = r"""
+  const unseen = (el) => { if (!el.getClientRects().length || getComputedStyle(el).visibility !== 'visible') return false; for (let n = el; n && n !== document.body; n = n.parentElement) { const r = n.getBoundingClientRect(), cs = getComputedStyle(n);
+    if (r.width <= 1.5 && r.height <= 1.5 && ['absolute', 'fixed'].includes(cs.position)
+        && (['hidden', 'clip'].includes(cs.overflowX) || cs.clipPath !== 'none' || (cs.clip && cs.clip !== 'auto'))) return true; } return false; };
+"""
+
 _CHECK_JS = r"""
 (cfg) => {
+""" + _UNSEEN_JS + r"""
   const W = window.innerWidth, H = window.innerHeight;
   const safeX = W * cfg.safe, safeY = H * cfg.safe;
   const parse = (s) => { const m = (s || '').match(/rgba?\(([^)]+)\)/); if (!m) return null;
@@ -731,7 +788,7 @@ _CHECK_JS = r"""
       const c = parse(cs.backgroundColor); if (c && c.a > 0) { layers.push(c); if (c.a >= 0.999) break; } }
     if (image) return null;
     let base = { r: 255, g: 255, b: 255, a: 1 }; for (let i = layers.length - 1; i >= 0; i--) base = over(layers[i], base); return base; };
-  const out = { texts: 0, small: [], near: [], contrast: [], contrastUnknown: 0, unsafe: [], clipped: [], targets: [],
+  const out = { texts: 0, small: [], near: [], contrast: [], contrastUnknown: 0, unsafe: [], clipped: [], targets: [], unseen: [],
                 interactive: 0, focused: null, pageOverflow: document.documentElement.scrollWidth > W + 1,
                 viewport: [W, H], sizes: {} };
   const interactiveSel = 'a[href],button,input,select,textarea,[role=button],[role=tab],[role=menuitem],[role=link],[tabindex]:not([tabindex="-1"])';
@@ -741,6 +798,7 @@ _CHECK_JS = r"""
     const text = node.nodeValue.replace(/\s+/g, ' ').trim(); if (!text) continue;
     const el = node.parentElement; if (!el || seen.has(el)) continue;
     if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'TITLE'].includes(el.tagName)) continue;
+    if (unseen(el)) { seen.add(el); out.unseen.push({ el: describe(el), text: text.slice(0, 48) }); continue; }
     if (!visible(el)) continue; seen.add(el);
     const cs = getComputedStyle(el); const size = parseFloat(cs.fontSize); const rect = el.getBoundingClientRect();
     out.texts += 1; const key = Math.round(size); out.sizes[key] = (out.sizes[key] || 0) + 1;
@@ -749,8 +807,8 @@ _CHECK_JS = r"""
     const fg = parse(cs.color); const bg = background(el);
     if (!fg || !bg) out.contrastUnknown += 1; else {
       const f = over(fg, bg); const l1 = lum(f), l2 = lum(bg); const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-      const weight = parseInt(cs.fontWeight, 10) || 400; const large = size >= cfg.largeText || (size >= cfg.largeText * 0.78 && weight >= 700);
-      const need = large ? 3 : 4.5; if (ratio < need - 0.01) out.contrast.push({ ...item, ratio: +ratio.toFixed(2), need }); }
+      const weight = parseInt(cs.fontWeight, 10) || 400; const large = size >= cfg.largeText || (cfg.largeBold && size >= cfg.largeBold && weight >= 700);
+      const off = el.closest(':disabled,[aria-disabled=true]'); const need = large || off ? 3 : 4.5; if (ratio < need) out.contrast.push({ ...item, ratio: Math.floor(ratio * 100) / 100, need }); }
     if (cfg.safe > 0 && (rect.left < safeX - 0.5 || rect.top < safeY - 0.5 || rect.right > W - safeX + 0.5 || rect.bottom > H - safeY + 0.5))
       out.unsafe.push({ ...item, box: [Math.round(rect.left), Math.round(rect.top), Math.round(rect.right), Math.round(rect.bottom)] });
     const clipX = el.scrollWidth > el.clientWidth + 1 && ['hidden', 'clip'].includes(cs.overflowX);
@@ -770,13 +828,79 @@ _CHECK_JS = r"""
 """
 
 
+# Lower bound of the W3C/IBM expansion range for each English source length.
+EXPANSION = ((10, 2.0), (20, 1.8), (30, 1.6), (50, 1.4), (70, 1.31), (10**9, 1.3))
+
+_STRESS_JS = r"""
+(steps) => {
+""" + _UNSEEN_JS + r"""
+  const shown = (el) => { if (!el.getClientRects().length || getComputedStyle(el).visibility !== 'visible') return false;
+    for (let n = el; n; n = n.parentElement) if (parseFloat(getComputedStyle(n).opacity) < 0.05) return false; return true; };
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const el = node.parentElement;
+    if (!el || ['SCRIPT', 'STYLE', 'NOSCRIPT', 'TITLE'].includes(el.tagName)) continue;
+    const text = node.nodeValue.replace(/\s+/g, ' ').trim();
+    if ((text.match(/\p{L}/gu) || []).length < 2 || el.closest('[translate=no]') || !shown(el) || unseen(el)) continue;
+    texts.push({ node, el, text });
+  }
+  const describe = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.classList[0] ? '.' + el.classList[0] : '');
+  // Every box around the text that holds it now, across and down. Leaving any of them is a spill: a child
+  // that grows with its text can still leave the button or panel it sits in.
+  const holders = ({ node, el }) => {
+    const range = document.createRange(); range.selectNodeContents(node); const t = range.getBoundingClientRect();
+    const held = new Set();
+    const note = (name, box, across, down) => { if (across) held.add(name + ' across'); if (down) held.add(name + ' down'); };
+    note('window', null, t.right <= innerWidth + 1 && t.left >= -1, t.bottom <= innerHeight + 1 && t.top >= -1);
+    let level = 0;
+    for (let n = el; n && n !== document.body; n = n.parentElement, level += 1) {
+      if (['inline', 'contents'].includes(getComputedStyle(n).display)) continue;
+      const b = n.getBoundingClientRect();
+      note(level, b, t.right <= b.right + 1 && t.left >= b.left - 1 && (n !== el || n.scrollWidth <= n.clientWidth + 1),
+        t.bottom <= b.bottom + 1 && t.top >= b.top - 1);
+    }
+    return held;
+  };
+  const before = texts.map(holders);
+  for (const item of texts) {
+    const goal = Math.ceil(item.text.length * steps.find(([limit]) => item.text.length <= limit)[1]);
+    const joint = item.text.includes(' ') ? ' ' : '';
+    let grown = item.text; while (grown.length < goal) grown += joint + item.text;
+    const cut = grown.slice(0, goal), whole = cut.endsWith(' ') ? grown.slice(0, goal + 1) : cut;
+    item.tested = whole.length;
+    item.node.nodeValue = item.node.nodeValue.replace(/\S[\s\S]*\S|\S/, () => whole);
+  }
+  const spilled = texts.filter((item, i) => { const after = holders(item); return [...before[i]].some(box => !after.has(box)); })
+    .map(item => ({ el: describe(item.el), text: item.text.slice(0, 48), length: item.text.length, tested: item.tested }));
+  return { expanded: texts.length, spilled };
+}
+"""
+
+
+def run_stress(url: str, viewport: tuple[int, int], wait_ms: int) -> dict[str, Any]:
+    def work(page: Any) -> Any:
+        page.goto(url, wait_until="load", timeout=45000)
+        page.wait_for_timeout(max(wait_ms, 0))
+        return page.evaluate(_STRESS_JS, [list(step) for step in EXPANSION])
+
+    return _with_page(viewport, work)
+
+
 def run_check(url: str, platform: str, viewport: tuple[int, int], wait_ms: int, overrides: dict[str, Any]) -> dict[str, Any]:
     preset = PLATFORMS[platform]
-    factor = viewport[1] / 1080 if preset["scale_text"] else 1.0
+    min_text, warn_text, base = preset["min_text"], preset["warn_text"], preset["viewport"][1]
+    for height, tier in preset.get("tiers", {}).items():
+        if abs(viewport[1] - height) < abs(viewport[1] - base):
+            (min_text, warn_text), base = tier, height
+    factor = viewport[1] / base if preset["scale_text"] else 1.0
+    large = preset.get("large_text")
     cfg = {
-        "minText": overrides.get("min_text") or round(preset["min_text"] * factor, 2),
-        "warnText": round(preset["warn_text"] * factor, 2),
-        "largeText": round(24 * factor, 2) if preset["scale_text"] else 24,
+        "minText": overrides.get("min_text") or round(min_text * factor, 2),
+        "warnText": round(warn_text * factor, 2),
+        # Consoles and PC follow XAG's large-text size; elsewhere WCAG's 24 px, or 18.7 px bold.
+        "largeText": round(large * factor, 2) if large else 24,
+        "largeBold": None if large else 18.66,
         "safe": preset["safe"] if overrides.get("safe") is None else overrides["safe"],
         "minTarget": preset["min_target"] if overrides.get("min_target") is None else overrides["min_target"],
     }
@@ -802,10 +926,12 @@ def run_check(url: str, platform: str, viewport: tuple[int, int], wait_ms: int, 
 
     add(failures, "text-size", f"Text below the {cfg['minText']}px floor for {preset['label']}", raw["small"])
     add(warnings, "text-size-near", f"Text below the recommended {cfg['warnText']}px", raw["near"])
-    add(failures, "contrast", "Text contrast below 4.5:1 (3:1 for large text)", raw["contrast"])
+    add(failures, "contrast", "Text contrast below 4.5:1 (3:1 for large or disabled text)", raw["contrast"])
     add(failures, "safe-area", f"Text or controls outside the {round((1 - 2 * cfg['safe']) * 100)}% safe area", raw["unsafe"])
     add(failures, "clipped-text", "Text is clipped by its container", raw["clipped"])
     add(failures, "target-size", f"Touch targets under {cfg['minTarget']}px", raw["targets"])
+    add(warnings, "text-not-seen", "Text inside a one-pixel box, the usual way to label for screen readers only. If players should see "
+        "these words, or see them drawn as shapes, nothing here checked that; use `ui-ref measure` on a screenshot", raw.get("unseen", []))
     if raw["pageOverflow"]:
         failures.append({"rule": "page-overflow", "message": "Page is wider than the viewport", "count": 1, "items": []})
     if preset["needs_focus"] and raw["interactive"] and not raw["focused"]:
@@ -817,7 +943,7 @@ def run_check(url: str, platform: str, viewport: tuple[int, int], wait_ms: int, 
     not_assessed = []
     if raw["contrastUnknown"]:
         not_assessed.append(f"contrast of {raw['contrastUnknown']} text element(s) over images or gradients — check by eye in the screenshot")
-    not_assessed.append("motion, focus order, state coverage, localisation expansion, and anything drawn inside a canvas")
+    not_assessed.append("motion, focus order, state coverage, real translations, and anything drawn inside a canvas")
     return {
         "target": url, "platform": platform, "platform_label": preset["label"], "viewport": list(viewport),
         "thresholds": cfg, "text_elements": raw["texts"], "interactive_elements": raw["interactive"],
@@ -837,6 +963,14 @@ def command_audit(args: argparse.Namespace) -> int:
     overrides = {"min_text": args.min_text, "safe": args.safe_area, "min_target": args.min_target}
     try:
         report = run_check(url, args.platform, viewport, args.wait, overrides)
+        if args.stress_text:
+            stress = run_stress(url, viewport, args.wait)
+            report["stress_text"] = {"expanded": stress["expanded"]}
+            if stress["spilled"]:
+                report["failures"].append({
+                    "rule": "text-expansion", "count": len(stress["spilled"]), "items": stress["spilled"][:12],
+                    "message": f"Text leaves its box when lengthened to the low end of average translations ({stress['expanded']} labels tried)",
+                })
     except BrowserUnavailable as exc:
         raise SystemExit(str(exc))
     if args.json:
@@ -874,6 +1008,7 @@ def register_anchor_commands(sub: Any) -> None:
     add.add_argument("--capture", default="own-capture", choices=CAPTURE_KINDS, help="How the image was obtained. Default: own-capture.")
     add.add_argument("--role", default="hero", choices=["hero", "support"], help="hero: the one anchor. support: fills one named gap (max 2).")
     add.add_argument("--borrow", default=None, help="Required for --role support: the one specific thing taken from this image.")
+    add.add_argument("--own-game", action="store_true", help="The capture is a finished screen of your own game: keep its look instead of changing it.")
     add.add_argument("--note", default=None, help="Free-form note.")
     add.add_argument("--no-palette", action="store_true", help="Skip browser-based palette extraction.")
     add.add_argument("--force", action="store_true", help="Replace the existing hero and reset ANATOMY.md (the old one is kept as ANATOMY.previous.md).")
@@ -908,5 +1043,6 @@ def register_anchor_commands(sub: Any) -> None:
     check.add_argument("--safe-area", type=float, default=None, help="Override the safe inset per edge as a fraction (0.05 = 90%% safe area).")
     check.add_argument("--min-target", type=float, default=None, help="Override the minimum touch target in CSS px (0 disables).")
     check.add_argument("--wait", type=int, default=400, help="Milliseconds to wait after load. Default 400.")
+    check.add_argument("--stress-text", action="store_true", help="Also lengthen each visible piece of text of two letters or more to the low end of average translations from English and report what no longer fits. Mark names and logos translate=\"no\" to skip them.")
     check.add_argument("--json", action="store_true", help="Print the full report as JSON.")
     check.set_defaults(func=command_audit)

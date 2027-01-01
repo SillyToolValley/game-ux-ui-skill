@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a UX/UI 디자인 문서 (markdown) to a wide landscape PDF (+ HTML).
+"""Render a UX/UI design document (markdown) to a wide landscape PDF (+ HTML).
 
 Markdown stays the editable source; this produces the shareable deliverable in the
 format design teams expect (16:9 landscape, wide tables that don't wrap to mush).
@@ -74,7 +74,9 @@ def detect_lang(text):
     if re.search(r'[\u3400-\u9fff]', text): return 'zh'
     return 'en'
 
-GENERATED_MARKER = "<!-- generated-by: game-ux-ui-design/build_pdf.py -->"
+GENERATED_MARKER = "<!-- generated-by: game-ui-spec/build_pdf.py -->"
+# HTML written before this script moved to its own skill is still ours to overwrite.
+OWN_MARKERS = (GENERATED_MARKER, "<!-- generated-by: game-ux-ui-design/build_pdf.py -->")
 
 
 def build(md_path, css_path, out_pdf, appends=None, lang="auto", html_out=None):
@@ -106,7 +108,8 @@ def build(md_path, css_path, out_pdf, appends=None, lang="auto", html_out=None):
     html_path = os.path.abspath(html_out) if html_out else os.path.join(src_dir, title + ".html")
     if not html_out and os.path.exists(html_path):
         with open(html_path, encoding="utf-8", errors="replace") as existing_html:
-            if GENERATED_MARKER not in existing_html.read(512):
+            head = existing_html.read(512)
+            if not any(marker in head for marker in OWN_MARKERS):
                 # `ui-ref spec build` already owns design-spec.html. Preserve it
                 # and keep the print-oriented intermediate beside it.
                 html_path = os.path.join(src_dir, title + ".print.html")

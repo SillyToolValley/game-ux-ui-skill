@@ -5,6 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
+from urllib.parse import urlparse
+from urllib.request import url2pathname
 
 import ui_ref_anchor
 import ui_ref_cli
@@ -174,6 +176,154 @@ class AnchorWorkflowTests(unittest.TestCase):
         self.assertEqual(result, 1)
         self.assertIn("FAIL text-size", output)
         self.assertIn("NOT ASSESSED", output)
+
+    def test_second_round_offers_the_previous_candidate(self) -> None:
+        self.add_hero()
+        (self.root / "build.png").write_bytes(png_stub(1920, 1080))
+        for _ in range(2):
+            self.run_cli("compare", "build.png", "--screen", "level-up")
+        rounds = self.root / "ui_anchor" / "level-up" / "rounds"
+        self.assertNotIn('data-toggle="previous"', (rounds / "01" / "compare.html").read_text(encoding="utf-8"))
+        self.assertIn('src="../01/candidate.png"', (rounds / "02" / "compare.html").read_text(encoding="utf-8"))
+        critique = (rounds / "02" / "critique.md").read_text(encoding="utf-8")
+        self.assertIn("closer to the anchor than round 01", critique)
+        self.assertIn("Best round so far", critique)
+
+    def test_unusable_previous_round_does_not_stop_the_next(self) -> None:
+        self.add_hero()
+        (self.root / "build.png").write_bytes(png_stub(1920, 1080))
+        rounds = self.root / "ui_anchor" / "level-up" / "rounds"
+        self.run_cli("compare", "build.png", "--screen", "level-up")
+        for number, content in ((2, "{}"), (3, "not json"), (4, None)):
+            last = rounds / f"{number - 1:02d}"
+            (last / "round.json").write_text(content, encoding="utf-8") if content else (last / "candidate.png").unlink()
+            with self.subTest(content):
+                result, output = self.run_cli("compare", "build.png", "--screen", "level-up")
+                self.assertEqual(result, 0)
+                self.assertIn("no Previous toggle", output)
+                self.assertNotIn('data-toggle="previous"', (rounds / f"{number:02d}" / "compare.html").read_text(encoding="utf-8"))
+                self.assertIn("was not compared", (rounds / f"{number:02d}" / "critique.md").read_text(encoding="utf-8"))
+
+    def test_round_that_lost_its_record_is_not_overwritten(self) -> None:
+        self.add_hero()
+        (self.root / "build.png").write_bytes(png_stub(1920, 1080))
+        self.run_cli("compare", "build.png", "--screen", "level-up")
+        first = self.root / "ui_anchor" / "level-up" / "rounds" / "01"
+        (first / "round.json").unlink()
+        (self.root / "build.png").write_bytes(png_stub(1280, 720))
+        self.run_cli("compare", "build.png", "--screen", "level-up")
+        self.assertEqual((first / "candidate.png").read_bytes(), png_stub(1920, 1080))
+        self.assertTrue((first.parent / "02" / "round.json").is_file())
+
+    def test_own_finished_screen_keeps_its_look(self) -> None:
+        (self.root / "shop.png").write_bytes(png_stub(1920, 1080))
+        self.run_cli("anchor", "add", "shop.png", "--screen", "lobby", "--game", "Ours", "--own-game", "--no-palette")
+        anatomy = (self.root / "ui_anchor" / "lobby" / "ANATOMY.md").read_text(encoding="utf-8")
+        self.assertIn("| Palette | TODO | TODO | Keep |", anatomy)
+        self.assertNotIn("Change everything", anatomy)
+
+    def test_screen_reader_labels_are_a_warning_not_clipped_text(self) -> None:
+        raw = {
+            "texts": 0, "small": [], "near": [], "contrast": [], "contrastUnknown": 0, "unsafe": [], "clipped": [],
+            "unseen": [{"el": "span.sr", "text": "Lobby"}], "targets": [], "interactive": 1, "focused": None,
+            "pageOverflow": False, "viewport": [1920, 1080], "sizes": {},
+        }
+        with mock.patch.object(ui_ref_anchor, "_with_page", return_value=raw):
+            report = ui_ref_anchor.run_check("file:///x", "desktop", (1920, 1080), 0, {})
+        self.assertEqual(report["failures"], [])
+        self.assertEqual([w["rule"] for w in report["warnings"]], ["text-not-seen"])
+
+    def test_handheld_floor_follows_resolution(self) -> None:
+        raw = {
+            "texts": 0, "small": [], "near": [], "contrast": [], "contrastUnknown": 0, "unsafe": [], "clipped": [],
+            "targets": [], "interactive": 0, "focused": None, "pageOverflow": False, "viewport": [0, 0], "sizes": {},
+        }
+        with mock.patch.object(ui_ref_anchor, "_with_page", return_value=raw):
+            small = ui_ref_anchor.run_check("file:///x", "handheld", (1280, 720), 0, {})["thresholds"]
+            deck = ui_ref_anchor.run_check("file:///x", "handheld", (1280, 800), 0, {})["thresholds"]
+            full_hd = ui_ref_anchor.run_check("file:///x", "handheld", (1920, 1080), 0, {})["thresholds"]
+        self.assertEqual((small["minText"], small["warnText"]), (12, 16))
+        self.assertEqual((deck["minText"], deck["warnText"]), (12, 16))
+        self.assertEqual((full_hd["minText"], full_hd["warnText"]), (19, 24))
+
+    def test_stress_text_adds_a_failure(self) -> None:
+        clean = {"failures": [], "warnings": [], "not_assessed": ["x"], "platform_label": "PC", "text_sizes": {},
+                 "text_elements": 1, "interactive_elements": 0}
+        spilled = {"expanded": 4, "spilled": [{"el": "button", "text": "PLAY", "length": 4, "tested": 8}]}
+        (self.root / "build.html").write_text("<p>hi</p>", encoding="utf-8")
+        with mock.patch.object(ui_ref_anchor, "run_check", return_value=clean), \
+                mock.patch.object(ui_ref_anchor, "run_stress", return_value=spilled):
+            result, output = self.run_cli("audit", "build.html", "--stress-text")
+        self.assertEqual(result, 1)
+        self.assertIn("FAIL text-expansion", output)
+
+
+class BrowserTests(unittest.TestCase):
+    """What only a real browser can show. Skipped where none is installed."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        try:
+            ui_ref_anchor._with_page((200, 200), lambda page: None)
+        except Exception as exc:
+            raise unittest.SkipTest(f"no browser: {exc}")
+
+    def page(self, body: str) -> str:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        path = Path(temp.name) / "page.html"
+        path.write_text(f"<!doctype html><meta charset=utf-8><style>body{{margin:0;font:20px Arial;background:#fff;color:#000}}button{{font:inherit}}</style>{body}", encoding="utf-8")
+        return path.as_uri()
+
+    def test_compare_sheet_shows_each_image_in_its_place(self) -> None:
+        def flat(color: str) -> str:
+            return f"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Crect width='400' height='200' fill='{color}'/%3E%3C/svg%3E"
+
+        url = self.page("")
+        Path(url2pathname(urlparse(url).path)).write_text(ui_ref_anchor.compare_html(
+            "t", flat("red"), flat("blue"), "a", "c", None, None, "", previous_src=flat("lime")), encoding="utf-8")
+        on_top = """() => { const f = document.querySelector('figure.b .frame').getBoundingClientRect();
+            return document.elementsFromPoint(f.x + f.width * .45, f.y + f.height * .8).filter(e => e.tagName === 'IMG').map(e => e.className); }"""
+
+        def work(page):
+            page.goto(url)
+            seen = [page.evaluate(on_top)]
+            page.locator("label", has_text="Previous").click()
+            seen.append(page.evaluate(on_top))
+            page.click("button[data-mode=overlay]")
+            seen.append(page.evaluate(on_top))
+            seen.append(page.evaluate("() => getComputedStyle(document.querySelector('.prev')).opacity"))
+            return seen
+
+        self.assertEqual(ui_ref_anchor._with_page((1000, 700), work), [["top"], ["prev"], ["prev", "under"], "0.5"])
+
+    def test_stress_text_finds_what_leaves_a_fixed_box(self) -> None:
+        box = "width:84px;height:30px;white-space:nowrap;"
+        url = self.page(f"""
+            <button id=fixed style="{box}padding:0">JOIN</button>
+            <div style="display:flex;{box}"><span id=flex style="flex:none">JOIN</span></div>
+            <div style="position:relative;{box}"><b id=placed style="position:absolute;left:0">JOIN</b></div>
+            <button id=short style="width:34px;padding:0">OK</button>
+            <div style="overflow:hidden;width:84px;height:16px"><span id=tall style="display:inline-block;line-height:22px;margin-top:-3px;white-space:nowrap">JOIN</span></div>
+            <button id=roomy style="width:300px">JOIN</button>
+            <div id=grows style="display:inline-block">JOIN</div>
+            <button id=hidden style="{box}padding:0;visibility:hidden">JOIN</button>
+            <button id=logo translate=no style="{box}padding:0">JOIN</button>""")
+        found = ui_ref_anchor.run_stress(url, (800, 600), 0)
+        self.assertEqual({item["el"] for item in found["spilled"]}, {"button#fixed", "span#flex", "b#placed", "button#short", "span#tall"})
+
+    def test_contrast_just_under_the_floor_fails(self) -> None:
+        report = ui_ref_anchor.run_check(self.page("<p style='color:#e70078'>Almost</p>"), "desktop", (1920, 1080), 0, {})
+        self.assertEqual([(item["ratio"], item["need"]) for finding in report["failures"] for item in finding["items"]], [(4.49, 4.5)])
+
+    def test_only_real_screen_reader_text_is_excused(self) -> None:
+        hidden = "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"
+        url = self.page(f"""<span id=reader style="{hidden}"><i id=nested style="font-size:8px">Nested</i></span>
+            <div id=crushed style="width:1px;height:1px;overflow:hidden">Crushed</div><div style="display:none"><span style="{hidden}">Off</span></div><p>Fine</p>""")
+        report = ui_ref_anchor.run_check(url, "desktop", (800, 600), 0, {})
+        rules = {finding["rule"]: [item["el"] for item in finding["items"]] for finding in report["failures"] + report["warnings"]}
+        self.assertEqual(rules.get("text-not-seen"), ["i#nested"])
+        self.assertEqual(rules.get("clipped-text"), ["div#crushed"])
 
 
 if __name__ == "__main__":

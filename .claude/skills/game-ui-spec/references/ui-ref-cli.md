@@ -1,7 +1,18 @@
-# Reference evidence with `ui-ref` (spec pipeline)
+# Reference evidence with `ui-ref`
 
-For the default anchor loop you need only `ui-ref anchor add`; see `anchor-workflow.md`. This
-file covers the multi-reference evidence catalogue used by the optional spec pipeline.
+This file covers the multi-reference evidence catalog a spec uses. To design one screen you need
+only `ui-ref anchor add`; see `anchor-workflow.md` in the `game-ux-ui-design` skill.
+
+## Contents
+
+1. [Initialize safely](#1-initialize-safely)
+2. [Collect a small source set](#2-collect-a-small-source-set)
+3. [Curate, then index](#3-curate-then-index)
+4. [Import evidence into the contract catalog](#4-import-evidence-into-the-contract-catalog)
+5. [Display references in human-readable output](#5-display-references-in-human-readable-output)
+6. [Verification](#6-verification)
+
+## Where things live
 
 `ui-ref` keeps research evidence separate from authored UI contracts:
 
@@ -36,9 +47,9 @@ Use stable, descriptive filenames. Collection and category become searchable man
 
 Put one explicit source page per line in `ui_research/urls.txt`. Prefer first-party captures
 and official pages. Collect only from sites whose terms allow it, avoid login walls, and do not
-attempt to bypass access controls. Game UI Database disallows AI agents
-and AI training in its robots.txt, and `ui-ref collect` refuses its URLs (see
-`finding-anchors.md`).
+attempt to bypass access controls. Game UI Database disallows AI agents and AI training in its
+robots.txt, and `ui-ref collect` refuses its URLs (see `finding-anchors.md` in the
+`game-ux-ui-design` skill).
 
 For JavaScript-rendered pages:
 
