@@ -1,5 +1,12 @@
 # Anchor workflow — choosing, reading, translating
 
+Contents: [Why one anchor](#why-one-anchor) · [Choosing](#choosing-the-hero) ·
+[Reading](#reading-the-anchor) · [Translating](#translating) · [Nine lenses](#nine-lenses) ·
+[Misreadings](#common-misreadings) · [Several screens](#several-screens)
+
+For a game that already has a UI, start with `overhaul.md`: there the anchor is the first finished
+screen of the new look, not another game.
+
 ## Why one anchor
 
 - A shipped screen is a set of decisions tuned against each other. Take the layout from one
@@ -9,6 +16,9 @@
   a description of twelve images matches the description.
 - One anchor gives the comparison step something to compare against. "Is this good?" has no
   answer; "is this as clear and as finished as that?" does.
+
+This is practice, not proof: no controlled test found so far shows that a reference screenshot
+improves generated game UI. Drop the anchor if your own first draft is already stronger.
 
 ## Choosing the hero
 
@@ -88,6 +98,24 @@ things across school rooftops. Anchor: the results screen of a kart racer.
 - Boldness spent on: the winner's portrait tearing through a taped photo frame. Everything
   else stays quiet.
 
+## Nine lenses
+
+What to look at when the build stands beside the anchor. `critique.md` lists the same ones.
+
+1. **Squint:** big shapes and blocking, with both images blurred.
+2. **Values:** what reads first, second, third in greyscale.
+3. **Density:** how full it is, the spacing rhythm, what stays clear.
+4. **Type:** size steps, weight contrast, numerals.
+5. **Colour:** each colour's job, and how much accent there is.
+6. **Material:** shape language, edges, texture.
+7. **Readability** at shipping size and distance.
+8. **Tells** from `game-ui-tells.md`.
+9. **Originality:** your fiction and your assets, not a copy. Skip this one when the anchor is your
+   own finished screen.
+
+Mark each as matching, below, or not assessed. The nine are where to look, not a number of faults
+to find.
+
 ## Common misreadings
 
 - **Copying the surface, missing the mechanism.** The same panel shapes with the anchor's
@@ -102,8 +130,8 @@ things across school rooftops. Anchor: the results screen of a kart racer.
 
 ## Several screens
 
-Each screen gets its own hero, but a game needs one visual language. After the first screen
-passes, treat your own approved screen as the style source for the rest: later screens take
-structure from their own hero and identity from your first screen. Record the shared colours,
+A game needs one visual language. After the first screen passes, your own approved screen is the
+anchor for the rest: see "Matching a finished screen" in `overhaul.md`. Bring in an outside hero only
+for a job none of your screens does yet, and then take structure from it and identity from yours. Record the shared colours,
 type roles, and shape rules once in a short `ui_anchor/STYLE.md`, and update it when the user
 corrects something.

@@ -1,13 +1,13 @@
 # Lucid Dawn: Dream Survivor — 전체 UI/UX 디자인 문서 (아웃게임 + 인게임)
 
-> **주석형 와이어프레임 디자인 문서.** 각 화면은 ① 참고한 실제 게임 UI(`ui-ref`로 웹 수집, 인라인 임베드),
+> **주석형 와이어프레임 디자인 문서.** 각 화면은 ① 참고한 실제 게임 UI(`ui-ref`로 웹 수집, 이름과 링크만 표기하며 그림은 이 저장소에 없음),
 > ② 그로부터 파생한 와이어프레임(`wireframes/*.svg`), ③ 번호가 매겨진 범례(모든 요소를 박스/원으로 표시하고
 > 리더선을 프레임 밖으로 빼서 설명에 연결), ④ 상태 매트릭스 · 입력 동등성 · 데이터 바인딩, ⑤ 쉬운 말로 쓴
 > **UX 설계 의도**로 구성된다. 편집 원본 = 이 `.md`, 공유본 = 와이드 16:9 PDF/DOCX(부록 C). 동반 문서:
 > **디자인 토큰** `lucid_dawn_ui_ux_tokens.md`, **결정/수치 추적기** `lucid_dawn_ui_ux_decisions.md`
 > (EN/中文/한글 버전이 공유).
 
-> **참고 출처.** 이미지는 **Game UI Reference CLI (`ui-ref`)** 로 **interfaceingame.com** 의 게임별 페이지에서
+> **참고 출처.** 참고한 이미지는 **Game UI Reference CLI (`ui-ref`)** 로 **interfaceingame.com** 의 게임별 페이지에서
 > 수집했다(Hades · Risk of Rain 2 · Honkai: Star Rail · Slay the Spire · Returnal · Hollow Knight ·
 > Moonlighter · Destiny 2). 재배포 가능한 에셋 팩이 아니라 개인 리서치용 인용이다. 인덱스/레시피는 부록 B.
 > 직접적인 survivor-like 패턴(Vampire Survivors/Brotato/20MTD)은 수집 사이트에 없으므로 §B-2 에서 글로 설명한다.
@@ -90,7 +90,7 @@
 | in-run → result | `AlarmReached`/HP0/`DreamBreakAchieved` (§12-1) | I6 | HUD 숨김 |
 
 ### 3-1. 참고 개요
-와이어프레임이 참고한 실제 게임 UI(웹 수집). **실제 이미지 + 노트는 각 화면의 `#### References`에 인라인 임베드된다.** 직접적인 survivor-like(Vampire Survivors/Brotato/20MTD)는 interfaceingame에 없으므로, 패턴은 로그라이트(Hades·Slay the Spire·Returnal·RoR2), 액션(Hollow Knight·Destiny 2), 애니풍(Honkai: Star Rail)에서 가져오고, 직접 장르 패턴은 글로 설명한다(§B-2).
+와이어프레임이 참고한 실제 게임 UI(웹 수집). **각 화면의 `#### References`에 이름과 링크, 노트를 적었다.** 직접적인 survivor-like(Vampire Survivors/Brotato/20MTD)는 interfaceingame에 없으므로, 패턴은 로그라이트(Hades·Slay the Spire·Returnal·RoR2), 액션(Hollow Knight·Destiny 2), 애니풍(Honkai: Star Rail)에서 가져오고, 직접 장르 패턴은 글로 설명한다(§B-2).
 
 ## 4. 글로벌 컴포넌트 인벤토리
 
@@ -128,10 +128,10 @@
 #### References — 이 화면이 참고한 실제 게임 UI
 *출처: ui-ref 수집 — interfaceingame (메인 메뉴).*
 
-![Hades 메인 메뉴](references/ui/web-refs/title-mainmenu/hades-main-menu-500x281.jpg)
+**Hades 메인 메뉴** ([화면 보기](https://interfaceingame.com/games/hades/))  
 **What.** 좌상단 로고, 중앙-좌측 세로 메뉴(Play/Options/…), 우측 캐릭터 키 아트, 우상단 버전, 좌하단 플랫폼/소셜. **Why.** 시선이 "로고→메뉴"로 한 열에서 흐르고 아트가 톤을 판다. → 적용: 로고(1)·메뉴(2)·키 아트(4)·버전(5)·플랫폼/라이선스(6).
 
-![Slay the Spire 메인 메뉴](references/ui/web-refs/title-mainmenu/slay-the-spire-main-menu-500x281.jpg)
+**Slay the Spire 메인 메뉴** ([화면 보기](https://interfaceingame.com/games/slay-the-spire/))  
 **What.** 큰 배경 위에 메뉴 항목 몇 개. **Why.** 항목을 최소화해 첫 진입 부담을 낮춘다. → 적용: 메뉴(2)를 짧게 유지.
 
 > 글로: GDD §13-3 #1(라이선스/공식 혼동) → 메인 화면에 명시적 **플랫폼/라이선스 라인(6)** 을 확보.
@@ -212,10 +212,10 @@ VS에서 코옵을 숨길지 회색 처리할지(현재 회색). 타이틀 모�
 #### References
 *출처: ui-ref 수집 — interfaceingame (캐릭터).*
 
-![Honkai: Star Rail / Destiny 2 캐릭터 화면](references/ui/web-refs/character-select/destiny-2-character-500x281.jpg)
+**Honkai: Star Rail / Destiny 2 캐릭터 화면** ([화면 보기](https://interfaceingame.com/games/destiny-2/))  
 **What.** 희귀도 & 잠금 상태가 있는 초상 그리드/리스트, 포커스된 3D 캐릭터, 우측 정보 카드(이름/설명/스탯). **Why.** 그리드+잠금/희귀도가 보유 & 플레이스타일을 한눈에 보여주고, 좌/중/우 배치가 "둘러보기 + 비교"를 자연스럽게 한다. → 적용: 리스트(2)·잠금(3)·3D 프리뷰(4)·이름/아키타입(5)·핵심 스탯(6)·무기/패시브/궁극기(7).
 
-![Slay the Spire 캐릭터 선택](references/ui/web-refs/character-select/slay-the-spire-choose-your-character-500x281.jpg)
+**Slay the Spire 캐릭터 선택** ([화면 보기](https://interfaceingame.com/games/slay-the-spire/))  
 **What.** 캐릭터 몇 명을 큰 카드 + 한 줄 플레이스타일로. **Why.** 로스터가 작으면 큰 프리뷰 + 요약이 선택을 돕는다. → 적용: VS 2캐릭터 큰 프리뷰.
 
 > 글로: 여기서의 핵심 차이는 **회피 손맛**이므로, 대시 거리/쿨다운/안전 시간/루시드 윈도우를 스탯 맨 앞에 둔다(§4-3).
@@ -312,10 +312,10 @@ VS에서 코옵을 숨길지 회색 처리할지(현재 회색). 타이틀 모�
 #### References
 *출처: ui-ref 수집 — interfaceingame (맵/레벨).*
 
-![Hades 맵 (노드 경로)](references/ui/web-refs/stage-map/hades-map-500x281.jpg)
+**Hades 맵 (노드 경로)** ([화면 보기](https://interfaceingame.com/games/hades/))  
 **What.** 진행 노드/경로 + 노드별 보상 프리뷰. **Why.** 고르기 전에 앞으로 올 것(적/보상)을 보여준다. → 적용: 스테이지 리스트(2)·정보(4).
 
-![Hollow Knight 맵](references/ui/web-refs/stage-map/hollow-knight-map-500x281.jpg)
+**Hollow Knight 맵** ([화면 보기](https://interfaceingame.com/games/hollow-knight/))  
 **What.** 맵상 현재 vs 잠긴 지역. **Why.** 해금 상태를 공간적으로 전달. → 적용: 잠금/선택 표시(3).
 
 > 글로: 난이도(5)는 HP만이 아니라 정화 요구치 · 위협 · 보상 배율도 바꾼다(§2-4) → 정보 패널이 난이도에 따라 갱신.
@@ -407,10 +407,10 @@ VS는 LD-001만 플레이, 나머지 잠금 프리뷰. Lucid 난이도는 메타
 #### References
 *출처: ui-ref 수집 — interfaceingame (설정).*
 
-![Risk of Rain 2 오디오 설정](references/ui/web-refs/settings/risk-of-rain-2-audio-500x281.jpg)
+**Risk of Rain 2 오디오 설정** ([화면 보기](https://interfaceingame.com/games/risk-of-rain-2/))  
 **What.** 상단 탭(Gameplay/Keyboard/Controller/Audio/Video/Graphics), 좌측 슬라이더/토글, 우측 설명, 하단 Back/Revert. **Why.** 탭 + 좌측 컨트롤 + 우측 설명은 학습 부담이 낮은 표준. → 적용: 탭(1)·옵션(2·3)·설명(4)·하단(6).
 
-![Hades 디스플레이 설정](references/ui/web-refs/settings/hades-display-500x281.jpg)
+**Hades 디스플레이 설정** ([화면 보기](https://interfaceingame.com/games/hades/))  
 **What.** 항목별 현재 값 + 좌/우 조정. **Why.** 슬라이더/스테퍼가 값 변경을 명확히. → 적용: 옵션 컨트롤(3).
 
 > 글로: 전용 **접근성 그룹(5)** 을 강조 — 색약 팔레트 · 화면 흔들림 · 플래시 · 후처리 · 히트 판정 표시 · 컷인 간소화 · 오토에임 보정 · 루시드 회피 보조 · 자막(§9-3).
@@ -492,10 +492,10 @@ VS는 LD-001만 플레이, 나머지 잠금 프리뷰. Lucid 난이도는 메타
 #### References
 *출처: ui-ref 수집 — interfaceingame (스킬 트리 / 컬렉션).*
 
-![Hades Mirror of Night (영구 강화)](references/ui/web-refs/skill-tree/hades-mirror-of-night-500x281.jpg)
+**Hades Mirror of Night (영구 강화)** ([화면 보기](https://interfaceingame.com/games/hades/))  
 **What.** 강화 행(이름+효과+레벨 핍+MAX), 우상단 화폐, 우하단 선택 항목 설명. **Why.** 행+화폐+설명이 "무엇에 얼마"를 명확히. → 적용: 해금 리스트(3)·항목(4)·화폐(2)·설명(5)·해금 버튼(6).
 
-![Slay the Spire 컬렉션 (도감)](references/ui/web-refs/inventory/slay-the-spire-collection-500x281.jpg)
+**Slay the Spire 컬렉션 (도감)** ([화면 보기](https://interfaceingame.com/games/slay-the-spire/))  
 **What.** 수집한 아이템/카드 그리드. **Why.** 도감 수집 진행도. → 적용: 도감 탭(C-LIST).
 
 > 글로: **현금 구매 버튼/가격 없음** — 모든 해금은 플레이로 번 화폐만 사용(§10). 이것이 일반 상점 화면과의 의도적 차이.
@@ -581,7 +581,7 @@ GDD §10 기록(Dream Break Time, 보스 구간 기록, 히든 보스 해금 시
 #### References
 *출처: 수집 게임에 직접적인 리더보드 캡처 없음; 순위 표 구성은 결과 통계 패널에서 파생.*
 
-![Risk of Rain 2 결과 (통계 표 구성)](references/ui/web-refs/results/risk-of-rain-2-defeat-500x281.jpg)
+**Risk of Rain 2 결과 (통계 표 구성)** ([화면 보기](https://interfaceingame.com/games/risk-of-rain-2/))  
 **What.** 좌측 통계 패널에 항목별 숫자가 줄 맞춰 나열. **Why.** 줄 맞춘 표가 많은 숫자를 가장 빠르게 비교. → 적용: 순위 표(4)·내 순위 강조(5) 행 구조.
 
 > 글로: 실제 리더보드 캡처는 추후 Game UI Database `Leaderboards & Ranking`(scrn=55)에서 추가 가능 — 부록 B 참고(GUIDB 헤드리스 제한 유의). 필터(2)·기록 유형(3)·내 순위(5)는 일반 리더보드 패턴에서 글로 파생.
@@ -663,10 +663,10 @@ GDD §10 기록(Dream Break Time, 보스 구간 기록, 히든 보스 해금 시
 #### References
 *출처: ui-ref 수집 — interfaceingame (HUD).*
 
-![Hades 전투 HUD](references/ui/web-refs/hud/hades-fight-500x281.jpg)
+**Hades 전투 HUD** ([화면 보기](https://interfaceingame.com/games/hades/))  
 **What.** 최소 크롬, 좌상단 HP/자원, 우하단 어빌리티. **Why.** HUD를 가장자리로 밀고 중앙을 비워 전투 가독성 유지. → 적용: 중앙 비움, 최소 크롬; 생명 자원 좌상단(2·3·4·5), 스킬/궁극기 하단(8·9).
 
-![Hades 인게임](references/ui/web-refs/hud/hades-in-game-500x281.jpg)
+**Hades 인게임** ([화면 보기](https://interfaceingame.com/games/hades/))  
 **What.** 자원/쿨다운을 라디얼/게이지로 표시. **Why.** 텍스트 없이 자원/쿨다운 읽기. → 적용: 스킬 라디얼(8)·궁극기 게이지(9).
 
 > 글로: 타이머는 보통 **상단 중앙/상단 우측**에 두지만, 여기서는 **좌상단 고정 알람시계(다이제틱)** 다(의도적 예외 — UX rationale 참고). XP = 최상단의 얇은 전폭 띠.
@@ -774,7 +774,7 @@ GDD §10 기록(Dream Break Time, 보스 구간 기록, 히든 보스 해금 시
 #### References
 *출처: ui-ref 수집 — interfaceingame; 보스 바 점유는 글로(이번 수집에 깔끔한 보스 바 캡처 없음).*
 
-![Returnal 상태 / 위협 표시](references/ui/web-refs/hud/returnal-status-500x281.png)
+**Returnal 상태 / 위협 표시** ([화면 보기](https://interfaceingame.com/games/returnal/))  
 **What.** 적/위협 상태를 플레이어 HUD와 분리해 강조. **Why.** "깨부술 기회"를 부각. → 적용: 실드 크랙/그로기(11)·카운터 윈도우(12).
 
 > **의도적 예외 (중요):** survivor-like 표준은 "타이머 상단 중앙 → 보스 HP가 그 슬롯 점유". 여기서 타이머는 **알람시계(월드 오브젝트), 좌상단 고정**이다. 대신 **상단 중앙 슬롯은 평상시 비워두고 전투 중 보스 HP 바가 점유**한다(같은 물리 슬롯을 시간대로 공유). 안전장치: ① 보스전 중에도 알람시계는 좌상단 유지; ② 히든 보스전에서는 §4-1대로 **남은 시간을 보스 바 안에 인셋**. 보스 바 = 상단 중앙, HP55% 페이즈에서 세그먼트(§7-1), 보스 NAME 표기(LoL Swarm / GUIDB 패턴, §B-2).
@@ -857,10 +857,10 @@ Dream Break 컷씬 시작 후 7:00: 처치 이벤트가 이미 확정됐으면 `
 #### References
 *출처: ui-ref 수집 — interfaceingame (부운/카드 선택).*
 
-![Slay the Spire 카드 선택](references/ui/web-refs/levelup-reward/slay-the-spire-choose-a-card-500x281.png)
+**Slay the Spire 카드 선택** ([화면 보기](https://interfaceingame.com/games/slay-the-spire/))  
 **What.** 카드 그리드, 효과 호버 툴팁, "Choose a Card" 프롬프트, 상단 화폐. **Why.** 카드 = 아이콘+이름+효과가 1초에 읽히고, 호버로 상세 제공. → 적용: 카드(4)·희귀도(5)·증감/설명(6)·프롬프트(7).
 
-![Hades 보상 방 (Well of Charon)](references/ui/web-refs/levelup-reward/hades-well-of-charon-500x281.jpg)
+**Hades 보상 방 (Well of Charon)** ([화면 보기](https://interfaceingame.com/games/hades/))  
 **What.** 보상 후보를 짧은 효과가 달린 카드/아이콘으로. **Why.** 보상 명료성. → 적용: 간결한 카드 효과.
 
 > 글로: **일시정지 + 3–4장 카드**(Vampire Survivors), **선택 명료성 + 희귀도 색**(Hades), **고르면서 현재 빌드 검토**(20MTD의 빈틈) → 현재 빌드 패널(3).
@@ -950,10 +950,10 @@ Dream Break 컷씬 시작 후 7:00: 처치 이벤트가 이미 확정됐으면 `
 #### References
 *출처: ui-ref 수집 — interfaceingame (스킬 트리 / 보상).*
 
-![Hades Mirror of Night (노드 + 설명)](references/ui/web-refs/skill-tree/hades-mirror-of-night-500x281.jpg)
+**Hades Mirror of Night (노드 + 설명)** ([화면 보기](https://interfaceingame.com/games/hades/))  
 **What.** 강화 행/노드, 우상단 화폐, 우하단 선택 항목 설명. **Why.** 노드+설명으로 효과/비용/선행 확인. → 적용: 노드 그래프(4)·노드 상태(5)·노드 정보(6)·스킬 포인트(2).
 
-![Slay the Spire 보상](references/ui/web-refs/levelup-reward/slay-the-spire-rewards-500x281.jpg)
+**Slay the Spire 보상** ([화면 보기](https://interfaceingame.com/games/slay-the-spire/))  
 **What.** 보상 아이템을 카드/리스트로 선택. **Why.** 4종 아이템 선택에 동일 카드 문법 재사용. → 적용: 4종 선택(C-CARD, 4장, Rare 보장).
 
 > 글로: 영구 성장(트리)과 런 보상(아이템)을 **단계로 분리**(§12-3); 4종 선택에 노드 없음.
@@ -1050,7 +1050,7 @@ Dream Break 컷씬 시작 후 7:00: 처치 이벤트가 이미 확정됐으면 `
 #### References
 *출처: ui-ref 수집 — interfaceingame (일시정지).*
 
-![Risk of Rain 2 일시정지](references/ui/web-refs/pause/risk-of-rain-2-paused-500x281.jpg)
+**Risk of Rain 2 일시정지** ([화면 보기](https://interfaceingame.com/games/risk-of-rain-2/))  
 **What.** 딤 처리된 필드에 중앙 세로 메뉴(Resume/Settings/Quit to Menu/Quit to Desktop). **Why.** 일시정지는 짧은 중앙 세로 메뉴가 최적 — 빠르게 재개하거나 나가기. → 적용: 딤(1)·중앙 메뉴(2)·하이라이트(3)·입력(5).
 
 > 글로: 재개 시 재정렬을 위한 **런 요약(4)**(시간/정화/봉인) 추가; 메인/종료는 진행도 손실 → 확인.
@@ -1133,10 +1133,10 @@ Dream Break 컷씬 시작 후 7:00: 처치 이벤트가 이미 확정됐으면 `
 #### References
 *출처: ui-ref 수집 — interfaceingame (결과).*
 
-![Risk of Rain 2 패배](references/ui/web-refs/results/risk-of-rain-2-defeat-500x281.jpg)
+**Risk of Rain 2 패배** ([화면 보기](https://interfaceingame.com/games/risk-of-rain-2/))  
 **What.** "Defeat!" 제목, 좌측 Stats 패널(시간/처치/피해…), 우측 Info(클래스/사인/Items Collected/Unlocked), Continue. **Why.** 빌드(아이템/해금)와 통계(기록)를 분리해 서로 끼이지 않게. → 적용: 종료 배지(1)·최종 빌드(3)·런 통계(4)·화폐/해금(6).
 
-![Hades 게임 오버](references/ui/web-refs/results/hades-game-over-500x281.jpg)
+**Hades 게임 오버** ([화면 보기](https://interfaceingame.com/games/hades/))  
 **What.** 도달 기록이 있는 실패 화면. **Why.** 실패도 도달점 / 다음 목표로 마무리. → 적용: FailedWake 분기(2) + 다음 목표.
 
 > 글로: **결과는 빌드 vs 통계를 분할해야 함**(Brotato). Dream Break = 승리감, Dawn Wake = 안도, Failed = 차분 — 같은 화면, 다른 감정.
@@ -1282,7 +1282,7 @@ UX rationale 섹션은 아래 프레임워크로 추론하되 본문에서는 �
 | Xbox XAG; IGDA GASIG Top Ten; Game Accessibility Guidelines | 색 독립성, 자막, 흔들림/플래시 토글, 리매핑, 난이도/속도 |
 
 ## 부록 B. 참고 인덱스 / 수집 레시피
-- **Game UI Reference CLI (`ui-ref`)** 로 **interfaceingame.com** 게임별 페이지에서 수집: Hades · Risk of Rain 2 · Honkai: Star Rail · Slay the Spire · Returnal · Hollow Knight · Moonlighter · Destiny 2. 화면 유형별로 `references/ui/web-refs/<category>/` 에 큐레이션. 재배포 가능한 에셋 팩이 아니라 개인 리서치용 인용. 매니페스트: `ui_research/manifests/local_ui_refs_manifest.md`.
+- **Game UI Reference CLI (`ui-ref`)** 로 **interfaceingame.com** 게임별 페이지에서 수집: Hades · Risk of Rain 2 · Honkai: Star Rail · Slay the Spire · Returnal · Hollow Knight · Moonlighter · Destiny 2. 이미지는 작업한 PC에만 두었고 이 저장소에는 없다.
 
 ```bash
 # one-time: pip install playwright && playwright install chromium

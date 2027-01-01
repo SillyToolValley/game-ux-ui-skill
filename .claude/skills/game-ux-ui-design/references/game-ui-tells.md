@@ -17,6 +17,19 @@ again as lens eight of every critique. The anchor and the brief win over this li
 | Pill-shaped call-to-action buttons | Web button | Game buttons with a distinct focused state and a glyph prompt; often a list row or a plate, not a pill |
 | Everything fades in over 300 ms, hover scales 1.05 | CSS habit | Motion with a role: snap for selection, overshoot for reward, none for information read under pressure |
 
+| All-caps micro-label above every heading, "A · B · C" meta lines, a monospace face for small data | Template chrome from landing pages | A title, or nothing. The selected tab already says where you are |
+| Identical cards with one radius and one soft shadow | SaaS card kit | Size, edge, and depth follow importance; most rows need no card |
+
+## Copied from a generated concept
+
+| Tell | What to do |
+| --- | --- |
+| Everything is raised: titles, values, and hints look like buttons | Raised means pressable. Titles are flat strips, values sit in recessed wells |
+| Several accent colours or many accented items | One accent key per screen: the next action or the current selection |
+| Gloss blobs, screws, and stitches on every small part | Set a minimum size for each decoration and leave it off below that |
+| Features the game does not have | Check every control against the game's real feature list |
+| Colour sampled from one level or one key image | Sample several levels, light and dark |
+
 ## Missing what makes it a game
 
 | Tell | What to do |
@@ -36,6 +49,7 @@ again as lens eight of every critique. The anchor and the brief win over this li
 - Many elements of similar size and weight. A shipped screen has one hero element, a few
   secondary ones, and the rest clearly subordinate. Check with the Squint and Values toggles.
 - More than six text sizes, or sizes one or two pixels apart.
+- A heading that repeats what the selected item or the character already shows.
 - Accent colour on a fifth of the frame. Accents are scarce by definition.
 - Symmetry everywhere. Shipped layouts are often weighted to one side.
 

@@ -1,13 +1,13 @@
 # Lucid Dawn: Dream Survivor — 完整 UI/UX 设计（局外 + 局内）
 
 > **标注式线框设计。** 每个画面都包含 ① 其参考的真实游戏 UI（用
-> `ui-ref` 从网络采集，内嵌展示）、② 由其衍生的线框图（`wireframes/*.svg`）、③ 编号图例
+> `ui-ref` 从网络采集，只列名称和链接，图片不在本仓库中）、② 由其衍生的线框图（`wireframes/*.svg`）、③ 编号图例
 > （每个元素用框/圈标出，并以引线拉到画框外标注）、④ 状态矩阵 · 输入对等 · 数据
 > 绑定、⑤ 通俗易懂的 **UX 设计意图**。可编辑源文件 = 本 `.md`；可分享版 =
 > 宽幅 16:9 PDF/DOCX（附录 C）。配套文档：**设计令牌** `lucid_dawn_ui_ux_tokens.md`、
 > **决策/数值追踪表** `lucid_dawn_ui_ux_decisions.md`（EN/中文/한글 版本共用）。
 
-> **参考来源。** 图片使用 **Game UI Reference CLI (`ui-ref`)** 从
+> **参考来源。** 所参考的图片使用 **Game UI Reference CLI (`ui-ref`)** 从
 > **interfaceingame.com** 的各游戏页面采集（Hades · Risk of Rain 2 · Honkai: Star Rail · Slay the Spire ·
 > Returnal · Hollow Knight · Moonlighter · Destiny 2）。仅作个人研究引用，并非可再分发的
 > 素材包。索引/采集步骤见附录 B。直系 survivor-like 模式（Vampire Survivors/Brotato/20MTD）
@@ -91,7 +91,7 @@
 | 局内 → 结算 | `AlarmReached`/HP0/`DreamBreakAchieved` (§12-1) | I6 | 隐藏 HUD |
 
 ### 3-1. 参考概览
-线框图所借鉴的真实游戏 UI（网络采集）。**实际图片 + 注释内嵌在每个画面的 `#### References` 中。** 直系 survivor-like（Vampire Survivors/Brotato/20MTD）不在 interfaceingame 上，因此模式取自 roguelite（Hades·Slay the Spire·Returnal·RoR2）、动作（Hollow Knight·Destiny 2）、二次元（Honkai: Star Rail），直系品类模式以文字给出 (§B-2)。
+线框图所借鉴的真实游戏 UI（网络采集）。**每个画面的 `#### References` 中列出名称、链接和注释。** 直系 survivor-like（Vampire Survivors/Brotato/20MTD）不在 interfaceingame 上，因此模式取自 roguelite（Hades·Slay the Spire·Returnal·RoR2）、动作（Hollow Knight·Destiny 2）、二次元（Honkai: Star Rail），直系品类模式以文字给出 (§B-2)。
 
 ## 4. 全局组件清单
 
@@ -129,10 +129,10 @@
 #### 参考 — 本画面所借鉴的真实游戏 UI
 *来源：ui-ref 采集 — interfaceingame（主菜单）。*
 
-![Hades 主菜单](references/ui/web-refs/title-mainmenu/hades-main-menu-500x281.jpg)
+**Hades 主菜单** ([查看界面](https://interfaceingame.com/games/hades/))  
 **是什么。** logo 左上、竖向菜单（Play/Options/…）左中、角色主视觉立绘右侧、版本号右上、平台/社交左下。**为什么。** 视线沿"logo→菜单"一列流动，立绘传递基调。→ 应用于：logo(1)·菜单(2)·主视觉(4)·版本(5)·平台/授权(6)。
 
-![Slay the Spire 主菜单](references/ui/web-refs/title-mainmenu/slay-the-spire-main-menu-500x281.jpg)
+**Slay the Spire 主菜单** ([查看界面](https://interfaceingame.com/games/slay-the-spire/))  
 **是什么。** 大背景上只有少量菜单项。**为什么。** 精简项降低首次进入的负担。→ 应用于：保持菜单(2)简短。
 
 > 文字：GDD §13-3 #1（授权/官方混淆）→ 在主画面预留明确的**平台/授权说明行 (6)**。
@@ -213,10 +213,10 @@ VS 中合作是隐藏还是灰显（目前灰显）。标题动效/声音开关�
 #### 参考
 *来源：ui-ref 采集 — interfaceingame（角色）。*
 
-![Honkai: Star Rail / Destiny 2 角色画面](references/ui/web-refs/character-select/destiny-2-character-500x281.jpg)
+**Honkai: Star Rail / Destiny 2 角色画面** ([查看界面](https://interfaceingame.com/games/destiny-2/))  
 **是什么。** 带稀有度与锁定状态的头像网格/列表、聚焦的 3D 角色、右侧信息卡（名称/描述/属性）。**为什么。** 网格+锁定/稀有度让"持有度与玩法"一目了然；左/中/右使"浏览+对比"自然。→ 应用于：列表(2)·锁定(3)·3D 预览(4)·名称/定位(5)·核心属性(6)·武器/被动/终极(7)。
 
-![Slay the Spire 选择角色](references/ui/web-refs/character-select/slay-the-spire-choose-your-character-500x281.jpg)
+**Slay the Spire 选择角色** ([查看界面](https://interfaceingame.com/games/slay-the-spire/))  
 **是什么。** 少量角色以大卡牌呈现，附一行玩法描述。**为什么。** 阵容小时，大预览+概要有助决策。→ 应用于：VS 2 名角色的大预览。
 
 > 文字：此处的关键差异是**闪避手感**，因此把冲刺距离/冷却/安全时间/清醒窗口放到属性最前 (§4-3)。
@@ -313,10 +313,10 @@ VS 中合作是隐藏还是灰显（目前灰显）。标题动效/声音开关�
 #### 参考
 *来源：ui-ref 采集 — interfaceingame（地图/关卡）。*
 
-![Hades 地图（节点路径）](references/ui/web-refs/stage-map/hades-map-500x281.jpg)
+**Hades 地图（节点路径）** ([查看界面](https://interfaceingame.com/games/hades/))  
 **是什么。** 进度节点/路径 + 每个节点的奖励预览。**为什么。** 选择前展示即将到来的内容（敌人/奖励）。→ 应用于：关卡列表(2)·信息(4)。
 
-![Hollow Knight 地图](references/ui/web-refs/stage-map/hollow-knight-map-500x281.jpg)
+**Hollow Knight 地图** ([查看界面](https://interfaceingame.com/games/hollow-knight/))  
 **是什么。** 地图上当前与锁定的区域。**为什么。** 以空间方式传达解锁状态。→ 应用于：锁定/选择标记(3)。
 
 > 文字：难度(5) 改变的不止 HP，还有净化需求 · 威胁 · 奖励倍率 (§2-4) → 信息面板随难度更新。
@@ -408,10 +408,10 @@ VS 仅可游玩 LD-001；其余为锁定预览。Lucid 难度可能被 meta 锁�
 #### 参考
 *来源：ui-ref 采集 — interfaceingame（设置）。*
 
-![Risk of Rain 2 音频设置](references/ui/web-refs/settings/risk-of-rain-2-audio-500x281.jpg)
+**Risk of Rain 2 音频设置** ([查看界面](https://interfaceingame.com/games/risk-of-rain-2/))  
 **是什么。** 顶部标签页（Gameplay/Keyboard/Controller/Audio/Video/Graphics）、左侧滑块/开关、右侧说明、底部 Back/Revert。**为什么。** 标签页 + 左侧控件 + 右侧说明是低学习成本的标准。→ 应用于：标签页(1)·选项(2·3)·说明(4)·底部(6)。
 
-![Hades 显示设置](references/ui/web-refs/settings/hades-display-500x281.jpg)
+**Hades 显示设置** ([查看界面](https://interfaceingame.com/games/hades/))  
 **是什么。** 每项当前值 + 左右调整。**为什么。** 滑块/步进器让数值变化清晰。→ 应用于：选项控件(3)。
 
 > 文字：突出专门的**无障碍分组(5)** — 色盲配色 · 屏幕震动 · 闪光 · 后处理 · 命中判定显示 · 插画简化 · 自动瞄准偏置 · 清醒闪避辅助 · 字幕 (§9-3)。
@@ -493,10 +493,10 @@ VS 仅可游玩 LD-001；其余为锁定预览。Lucid 难度可能被 meta 锁�
 #### 参考
 *来源：ui-ref 采集 — interfaceingame（技能树 / 收集）。*
 
-![Hades Mirror of Night（永久升级）](references/ui/web-refs/skill-tree/hades-mirror-of-night-500x281.jpg)
+**Hades Mirror of Night（永久升级）** ([查看界面](https://interfaceingame.com/games/hades/))  
 **是什么。** 升级行（名称+效果+等级点+MAX）、货币右上、所选项说明右下。**为什么。** 行+货币+说明让"什么花什么"清晰。→ 应用于：解锁列表(3)·项(4)·货币(2)·说明(5)·解锁按钮(6)。
 
-![Slay the Spire 收集（图鉴）](references/ui/web-refs/inventory/slay-the-spire-collection-500x281.jpg)
+**Slay the Spire 收集（图鉴）** ([查看界面](https://interfaceingame.com/games/slay-the-spire/))  
 **是什么。** 已收集物品/卡牌网格。**为什么。** 图鉴收集进度。→ 应用于：图鉴标签页（C-LIST）。
 
 > 文字：**无现金购买按钮/价格** —— 每次解锁只花费靠游玩赚取的货币 (§10)。这是与典型商店画面的刻意差别。
@@ -582,7 +582,7 @@ VS 仅可游玩 LD-001；其余为锁定预览。Lucid 难度可能被 meta 锁�
 #### 参考
 *来源：采集的游戏中无直接排行榜截图；排名表构成由结算统计面板推导。*
 
-![Risk of Rain 2 结算（统计表构成）](references/ui/web-refs/results/risk-of-rain-2-defeat-500x281.jpg)
+**Risk of Rain 2 结算（统计表构成）** ([查看界面](https://interfaceingame.com/games/risk-of-rain-2/))  
 **是什么。** 左侧统计面板逐项按行对齐列出数字。**为什么。** 行对齐表格最快比较大量数字。→ 应用于：排名表(4)·我的排名高亮(5) 的行结构。
 
 > 文字：日后可从 Game UI Database `Leaderboards & Ranking`（scrn=55）补充真实排行榜截图 —— 见附录 B（注意 GUIDB 的 headless 限制）。筛选(2)·记录类型(3)·我的排名(5) 由常见排行榜模式以文字推导。
@@ -664,10 +664,10 @@ VS 仅可游玩 LD-001；其余为锁定预览。Lucid 难度可能被 meta 锁�
 #### 参考
 *来源：ui-ref 采集 — interfaceingame（HUD）。*
 
-![Hades 战斗 HUD](references/ui/web-refs/hud/hades-fight-500x281.jpg)
+**Hades 战斗 HUD** ([查看界面](https://interfaceingame.com/games/hades/))  
 **是什么。** 极简边框、左上 HP/资源、右下技能。**为什么。** 把 HUD 推向边缘、保持中央清爽以利战斗可读。→ 应用于：中央清空、极简边框；状态左上 (2·3·4·5)、技能/终极底部 (8·9)。
 
-![Hades 游戏内](references/ui/web-refs/hud/hades-in-game-500x281.jpg)
+**Hades 游戏内** ([查看界面](https://interfaceingame.com/games/hades/))  
 **是什么。** 资源/冷却以环形/计量条呈现。**为什么。** 无需文字即可读资源/冷却。→ 应用于：技能环形(8)·终极计量(9)。
 
 > 文字：计时器通常位于**顶部中央/右上**，但此处是**固定左上的闹钟（叙事内）**（刻意例外 — 见 UX 设计意图）。XP = 最顶部一条细的通栏。
@@ -775,7 +775,7 @@ VS 仅可游玩 LD-001；其余为锁定预览。Lucid 难度可能被 meta 锁�
 #### 参考
 *来源：ui-ref 采集 — interfaceingame；Boss 条接管来自文字描述（本次采集无干净的 Boss 条截图）。*
 
-![Returnal 状态 / 威胁显示](references/ui/web-refs/hud/returnal-status-500x281.png)
+**Returnal 状态 / 威胁显示** ([查看界面](https://interfaceingame.com/games/returnal/))  
 **是什么。** 敌人/威胁状态与玩家 HUD 分开强调。**为什么。** 凸显"破除它的机会"。→ 应用于：破盾/眩晕(11)·反击窗口(12)。
 
 > **刻意例外（重要）：** survivor-like 标准是"计时器顶部中央 → Boss HP 占用该槽"。此处计时器是**固定左上的闹钟（世界中的物体）**。取而代之，**顶部中央槽位在常规游玩中留空、在战斗中归 Boss HP 条所有**（同一物理槽位随时间共享）。保护措施：① Boss 战中闹钟保持左上；② 隐藏 Boss 战中，依 §4-1 把**剩余时间内嵌进 Boss 条**。Boss 条 = 顶部中央，在 HP55% 阶段处分段 (§7-1)，并显示 Boss 名称（LoL Swarm / GUIDB 模式，§B-2）。
@@ -858,10 +858,10 @@ Boss HP 分段数（目前仅 55%）。反击窗口(A12) 用世界空间还是 H
 #### 参考
 *来源：ui-ref 采集 — interfaceingame（恩惠/卡牌选取）。*
 
-![Slay the Spire 选择一张卡](references/ui/web-refs/levelup-reward/slay-the-spire-choose-a-card-500x281.png)
+**Slay the Spire 选择一张卡** ([查看界面](https://interfaceingame.com/games/slay-the-spire/))  
 **是什么。** 卡牌网格、悬停显示效果的提示框、"Choose a Card"提示、顶部货币。**为什么。** 卡牌 = 图标+名称+效果，1s 读懂；悬停给细节。→ 应用于：卡牌(4)·稀有度(5)·增减/说明(6)·提示(7)。
 
-![Hades 奖励房间（Well of Charon）](references/ui/web-refs/levelup-reward/hades-well-of-charon-500x281.jpg)
+**Hades 奖励房间（Well of Charon）** ([查看界面](https://interfaceingame.com/games/hades/))  
 **是什么。** 奖励候选以带简短效果的卡牌/图标呈现。**为什么。** 奖励清晰。→ 应用于：简洁的卡牌效果。
 
 > 文字：**暂停 + 3–4 张卡**（Vampire Survivors）、**选择清晰 + 稀有度颜色**（Hades）、**选择时回看当前构筑**（20MTD 的缺口）→ 当前构筑面板(3)。
@@ -951,10 +951,10 @@ Boss HP 分段数（目前仅 55%）。反击窗口(A12) 用世界空间还是 H
 #### 参考
 *来源：ui-ref 采集 — interfaceingame（技能树 / 奖励）。*
 
-![Hades Mirror of Night（节点 + 说明）](references/ui/web-refs/skill-tree/hades-mirror-of-night-500x281.jpg)
+**Hades Mirror of Night（节点 + 说明）** ([查看界面](https://interfaceingame.com/games/hades/))  
 **是什么。** 升级行/节点、货币右上、所选项说明右下。**为什么。** 节点+说明确认 效果/花费/前置。→ 应用于：节点图谱(4)·节点状态(5)·节点信息(6)·技能点(2)。
 
-![Slay the Spire 奖励](references/ui/web-refs/levelup-reward/slay-the-spire-rewards-500x281.jpg)
+**Slay the Spire 奖励** ([查看界面](https://interfaceingame.com/games/slay-the-spire/))  
 **是什么。** 奖励物品以卡牌/列表供选。**为什么。** 4 选物复用同一套卡牌语法。→ 应用于：4 选物（C-CARD，4 张卡，保底 Rare）。
 
 > 文字：把永久成长（树）与本局奖励（物品）**按步骤分离** (§12-3)；4 选物中无节点。
@@ -1051,7 +1051,7 @@ Boss HP 分段数（目前仅 55%）。反击窗口(A12) 用世界空间还是 H
 #### 参考
 *来源：ui-ref 采集 — interfaceingame（暂停）。*
 
-![Risk of Rain 2 暂停](references/ui/web-refs/pause/risk-of-rain-2-paused-500x281.jpg)
+**Risk of Rain 2 暂停** ([查看界面](https://interfaceingame.com/games/risk-of-rain-2/))  
 **是什么。** 变暗的战场上居中竖向菜单（Resume/Settings/Quit to Menu/Quit to Desktop）。**为什么。** 暂停最好是简短的居中竖向菜单 —— 快速继续或离开。→ 应用于：变暗(1)·居中菜单(2)·高亮(3)·输入(5)。
 
 > 文字：加入**一局概要(4)**（时间/净化/封印）以便继续时重新定位；主菜单/退出会丢进度 → 确认。
@@ -1134,10 +1134,10 @@ Boss HP 分段数（目前仅 55%）。反击窗口(A12) 用世界空间还是 H
 #### 参考
 *来源：ui-ref 采集 — interfaceingame（结算）。*
 
-![Risk of Rain 2 失败](references/ui/web-refs/results/risk-of-rain-2-defeat-500x281.jpg)
+**Risk of Rain 2 失败** ([查看界面](https://interfaceingame.com/games/risk-of-rain-2/))  
 **是什么。** "Defeat!"标题、左侧 Stats 面板（时间/击杀/伤害…）、右侧 Info（职业/被谁击杀/Items Collected/Unlocked）、Continue。**为什么。** 把构筑（物品/解锁）与统计（记录）分开，互不挤占。→ 应用于：结局徽标(1)·最终构筑(3)·一局统计(4)·货币/解锁(6)。
 
-![Hades 游戏结束](references/ui/web-refs/results/hades-game-over-500x281.jpg)
+**Hades 游戏结束** ([查看界面](https://interfaceingame.com/games/hades/))  
 **是什么。** 带已达成记录的失败画面。**为什么。** 即便失败也以 已达成点/下一目标 收尾。→ 应用于：FailedWake 分支(2) + 下一目标。
 
 > 文字：**结算必须把构筑与统计分区**（Brotato）。Dream Break = 胜利，Dawn Wake = 释然，失败 = 平静 —— 同一画面，不同情绪。
@@ -1283,7 +1283,7 @@ UX 设计意图各节以下列框架推理，但正文从不点名（通俗语�
 | Xbox XAG；IGDA GASIG Top Ten；Game Accessibility Guidelines | 颜色独立、字幕、震动/闪光开关、改键、难度/速度 |
 
 ## 附录 B. 参考索引 / 采集步骤
-- 使用 **Game UI Reference CLI (`ui-ref`)** 从 **interfaceingame.com** 各游戏页面采集：Hades · Risk of Rain 2 · Honkai: Star Rail · Slay the Spire · Returnal · Hollow Knight · Moonlighter · Destiny 2。按画面类型整理进 `references/ui/web-refs/<category>/`。仅作个人研究引用，并非可再分发的素材包。清单：`ui_research/manifests/local_ui_refs_manifest.md`。
+- 使用 **Game UI Reference CLI (`ui-ref`)** 从 **interfaceingame.com** 各游戏页面采集：Hades · Risk of Rain 2 · Honkai: Star Rail · Slay the Spire · Returnal · Hollow Knight · Moonlighter · Destiny 2。图片只保存在设计者的电脑上，不在本仓库中。
 
 ```bash
 # one-time: pip install playwright && playwright install chromium

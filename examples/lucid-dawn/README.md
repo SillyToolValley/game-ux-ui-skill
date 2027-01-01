@@ -10,7 +10,7 @@ with **`ui-ref`**. It shows, end to end, what this repo's output looks like.
   level-up wireframe + GDD/design context + harvested reference notes.
 - **Design tokens** — `lucid_dawn_ui_ux_tokens.md` (color hex / type / motion / USS mapping).
 - **Decision & number tracker** — `lucid_dawn_ui_ux_decisions.md` (each number tagged GDD-locked / standard / estimated).
-- **References** — `references/ui/web-refs/` (harvested thumbnails; see `references/CITATIONS.md`).
+- **References** — named and linked in the design; sources in `references/CITATIONS.md`.
 
 ## What it demonstrates
 Every UI element is numbered, its region boxed/circled, a leader line pulled **outside** the frame to
@@ -38,9 +38,9 @@ The design is provided in four languages — read whichever you prefer:
 Design tokens and the decision tracker are shared (English).
 
 ## A note on the references
-The design embeds reference thumbnails inline. They are **low-resolution research citations** (source:
-interfaceingame.com per-game pages) — not a redistributable asset pack. See `references/CITATIONS.md`
-for sources and how to regenerate them with `ui-ref`.
+The design names the screens it studied and links to them on interfaceingame.com. Screenshots of other
+games are not in this repository: a study copy belongs on your own machine. `references/CITATIONS.md` lists
+the sources and how to collect your own copies.
 
 ## A note on the game
 *Lucid Dawn: Dream Survivor* is a survivor-like/roguelite used here purely as a worked example. The
