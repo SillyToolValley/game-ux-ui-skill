@@ -7,19 +7,53 @@
 
 [English](README.md) · **中文** · [한국어](README.ko.md) · [日本語](README.ja.md)
 
-把一张你喜欢的界面交给 Claude Code（或其他读取 SKILL.md 的智能体），它会照着做出你**游戏**的其余 UI：大厅、HUD、商店、结算、设置。
-
-![带房间列表、选中房间和玩具风大按钮的游戏大厅](docs/showcase/grenade/lobby.jpg)
-
-*Claude 用这个技能做的大厅（一个 HTML 页面）。给它的是游戏的一张完成界面和大厅必须包含的功能清单。地图图片是占位图。*
+让 Claude Code（或其他读取 SKILL.md 的智能体）像 UI 美术一样按顺序制作**游戏** UI 的技能：先读懂好的参考画面，搭线框图，制作
+UI 素材，再用这些素材排布界面。
 
 <p>
-  <a href="docs/showcase/grenade/clubhouse.jpg"><img src="docs/showcase/grenade/clubhouse.jpg" width="32%" alt="活动室界面"></a>
-  <a href="docs/showcase/grenade/training-center.jpg"><img src="docs/showcase/grenade/training-center.jpg" width="32%" alt="训练中心界面"></a>
-  <a href="docs/showcase/grenade/garage.jpg"><img src="docs/showcase/grenade/garage.jpg" width="32%" alt="车库界面"></a>
+  <a href="docs/showcase/grenade/clubhouse.jpg"><img src="docs/showcase/grenade/clubhouse.jpg" width="49%" alt="活动室界面"></a>
+  <a href="docs/showcase/grenade/training-center.jpg"><img src="docs/showcase/grenade/training-center.jpg" width="49%" alt="训练中心界面"></a>
+  <a href="docs/showcase/grenade/garage.jpg"><img src="docs/showcase/grenade/garage.jpg" width="49%" alt="车库界面"></a>
+  <a href="docs/showcase/grenade/lobby.jpg"><img src="docs/showcase/grenade/lobby.jpg" width="49%" alt="带房间列表、选中房间和玩具风大按钮的游戏大厅"></a>
 </p>
 
-*同样的风格在 Unity 中实际运行：Grenade Party 的活动室、训练中心和车库。这个技能整理的正是制作这些界面时的做法。*
+*在 Unity 中运行的 Grenade Party 活动室、训练中心和车库。右下角的大厅是 Claude 用本技能做的一个 HTML 页面，依据是一张完成界面和所需功能清单。*
+
+## 一个界面是怎样做出来的
+
+以 Unity 游戏 Grenade Party 的储物柜界面为例。本技能整理的正是这个界面的制作顺序。除重新绘制的第 1 张外，图片全部来自
+实际制作过程，点击可放大。
+
+<table>
+  <tr>
+    <td width="58%"><a href="docs/showcase/grenade/step-1-reference.jpg"><img src="docs/showcase/grenade/step-1-reference.jpg" alt="1. 参考画面"></a></td>
+    <td><b>1. 参考画面</b><br><br>从一个已经把这件事做好的游戏界面开始。测量尺寸和布局，写下要保留、要改变、要舍弃的内容。<br><br><sub>储物柜参考了 Fall Guys 和《集合啦！动物森友会》。他人的游戏画面不便刊登，这里只用色块重画了布局。</sub></td>
+  </tr>
+  <tr>
+    <td width="58%"><a href="docs/showcase/grenade/step-2-wireframe.jpg"><img src="docs/showcase/grenade/step-2-wireframe.jpg" alt="2. 线框图"></a></td>
+    <td><b>2. 线框图</b><br><br>按真实尺寸和真实文字放好每个元素。顺序、遗漏和可删减的内容，都在动手画图之前在这里定下来。<br><br><sub>14 个元素都有编号，并各用一行说明用途。</sub></td>
+  </tr>
+  <tr>
+    <td width="58%"><a href="docs/showcase/grenade/step-3-concept.jpg"><img src="docs/showcase/grenade/step-3-concept.jpg" alt="3. 概念图"></a></td>
+    <td><b>3. 概念图</b><br><br>只在外观尚未确定时才做。选定一张，再分清哪些照做，哪些是图像模型凭空添加的。<br><br><sub>AI 生成的概念图，不会直接当素材使用。</sub></td>
+  </tr>
+  <tr>
+    <td width="58%"><a href="docs/showcase/grenade/step-4-parts.jpg"><img src="docs/showcase/grenade/step-4-parts.jpg" alt="4. UI 素材"></a></td>
+    <td><b>4. UI 素材</b><br><br>按钮、标签页、面板、输入框、进度条、徽章、图标按键只做一次，并做齐普通、悬停、按下、选中、禁用各状态。<br><br><sub>在 Unity 中渲染的实物。全部界面共用这一套。</sub></td>
+  </tr>
+  <tr>
+    <td width="58%"><a href="docs/showcase/grenade/step-5-screen.jpg"><img src="docs/showcase/grenade/step-5-screen.jpg" alt="5. 排布界面"></a></td>
+    <td><b>5. 排布界面</b><br><br>在线框图的位置放入素材和真实数据，再到运行中的游戏里检查。<br><br><sub>完成后的储物柜，布局与第 2 步一致。</sub></td>
+  </tr>
+</table>
+
+### 完成之前要检查的内容
+
+- 最长的名字、最大的数字、空列表、满列表、锁定和错误状态
+- 每个按钮都用点击和手柄试过，每个界面都能退出
+- 游戏支持的所有语言，从文字最长的开始
+- 在运行中的游戏截图上测得的文字高度和对比度
+- *没有*检查的内容也会列出来
 
 ## 这样说，就能得到
 
@@ -51,7 +85,15 @@ python -m pip install -e ".[browser]"   # 增加 shot、audit、调色板
 playwright install chromium
 ```
 
-## 附带的工具
+## 包含的内容
+
+| 组成 | 用途 |
+| --- | --- |
+| [`game-ux-ui-design`](.claude/skills/game-ux-ui-design/) 技能 | 设计、翻新和检查界面。附有[线框图与素材](.claude/skills/game-ux-ui-design/references/wireframe-and-parts.md)、[整个游戏的翻新](.claude/skills/game-ux-ui-design/references/overhaul.md)、[概念图](.claude/skills/game-ux-ui-design/references/concept-art.md)、[状态与动效](.claude/skills/game-ux-ui-design/references/feel-and-states.md)、[多语言](.claude/skills/game-ux-ui-design/references/text-and-localisation.md)、[各平台字号](.claude/skills/game-ux-ui-design/references/platform-numbers.md)和 [Unity uGUI](.claude/skills/game-ux-ui-design/references/unity-ugui.md) 指南（英文） |
+| [`game-ui-spec`](.claude/skills/game-ui-spec/) 技能 | 界面完成后的书面规格、带编号的标注图、可点击原型和引擎脚手架 |
+| `ui-ref` 命令行工具 | 把界面与参考画面对比，测量文字 |
+
+### 附带的工具
 
 `compare` 和 `measure` 可用于任何截图，包括 Unity、Unreal 和 Godot 的截图。
 
@@ -74,8 +116,7 @@ FAIL: contrast 3.8:1 is under 4.5:1
 
 ## 更多
 
-- 书面规格、线框图和引擎脚手架：[`game-ui-spec`](.claude/skills/game-ui-spec/) 技能及其
-  [说明](docs/spec-pipeline.zh.md)
+- 书面规格与引擎脚手架说明：[docs/spec-pipeline.zh.md](docs/spec-pipeline.zh.md)
 - 来源、测试结果与局限：[docs/evidence.md](docs/evidence.md)（英文）
 - 参考画面请自己截图，切勿在自己的游戏中发布其他游戏的素材。Game UI Database 的 robots.txt 禁止 AI 智能体访问，因此
   `ui-ref collect` 会拒绝该站。

@@ -10,6 +10,7 @@ Rewritten around a real overhaul of a Unity game's UI and a review of current pu
 
 - **Overhaul path** (`references/overhaul.md`): inventory, three directions on three views, a decision table, a parts bench in the engine, one screen to the end, roll-out, clean-up, and the failed attempts behind it. Matching one finished screen is its own shorter path.
 - **Checks in the running game** (`references/verify-in-engine.md`): capture recipes per engine, state over time, real input, never stranding the player.
+- **A wireframe and a parts sheet before the finished screen** (`references/wireframe-and-parts.md`): what to draw, which UI assets to make, and how to put a screen together from them.
 - `references/text-and-localisation.md` and `references/unity-ugui.md`.
 - `ui-ref measure`: height and contrast of one line of text in any screenshot, against the main background colour and, as an estimate, at the worst spot around the text. On synthetic backgrounds the estimate missed about one low-contrast case in eight, all small highlights behind the letters, so a pass over a busy scene is not proof. An outline around the letters is counted when `--text` gives the fill. A crop needs `--capture-height`. `--versus` compares two areas without colour. 8-bit, non-interlaced PNG needs no extra dependency.
 - `ui-ref audit --stress-text`: lengthens each visible piece of text of two letters or more to the low end of average translations from English and reports what no longer fits. `translate="no"` skips a label.

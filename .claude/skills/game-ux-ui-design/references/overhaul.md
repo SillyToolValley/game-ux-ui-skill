@@ -70,7 +70,7 @@ game already draws such things.
 
 ## 4. Parts bench
 
-One scene or page that shows every part in every state next to the concept's parts sheet:
+How to make each part is in `wireframe-and-parts.md`. One scene or page that shows every part in every state next to the concept's parts sheet:
 primary, secondary, positive, destructive and disabled keys; hover, pressed, selected; tabs,
 toggles, inputs, sliders, panels, list rows, badges, locks, tooltips.
 
@@ -88,8 +88,8 @@ toggles, inputs, sliders, panels, list rows, badges, locks, tooltips.
 
 ## 5. One screen to the end
 
-Pick a busy screen, not the title. Recompose it to the concept: move, resize, and regroup, then
-apply the parts. Run section C of `SKILL.md` on it. Show the user one sheet: concept, before,
+Pick a busy screen, not the title. Wireframe it from the concept and the decision table: move, resize,
+and regroup. Then fill it with the parts (`wireframe-and-parts.md`). Run section C of `SKILL.md` on it. Show the user one sheet: concept, before,
 after. Their yes makes this screen the anchor for every later screen, ahead of the concept.
 
 ## 6. Roll-out
@@ -115,7 +115,7 @@ that screen.
    a selected row look. This is your own game, so palette, type, materials, icons, and parts all
    stay. `ui-ref anchor add finished.png --screen lobby --game "<yours>" --own-game` writes a
    template for this.
-2. **Give every element of the new screen the part that already has its job.** Before building a
+2. **Wireframe the new screen, then give every element the part that already has its job.** Before building a
    header, wallet chip, popup, or tab row, find the finished one and copy its values. A second
    format for the same job is a defect even when it looks good. Keep icons in one row to one
    family. Having the right colours is not the same as using the same parts.

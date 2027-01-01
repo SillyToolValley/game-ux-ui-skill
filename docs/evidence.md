@@ -48,5 +48,7 @@ All builds were close: a good finished screen to copy from did most of the work.
 prove anything, and it does not test the engine checks or a full overhaul.
 The wording was edited further afterwards and not tested again.
 
-The lobby at the top of the README is the revised 0.6 build from this test. Only the sample names in it were
-changed.
+The lobby in the README is the revised 0.6 build from this test. Only the sample names in it were changed.
+
+**Wireframe and parts steps** were added to the skill after this test, following the order the game's own
+screens were made in. They have not had a blind test of their own.

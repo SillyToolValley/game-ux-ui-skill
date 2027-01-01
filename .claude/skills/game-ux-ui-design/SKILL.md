@@ -3,12 +3,13 @@ name: game-ux-ui-design
 description: >-
   Designs, builds, restyles, and critiques game UI: HUDs, menus, lobby, inventory, shop,
   results, settings, and any other game screen, in HTML or inside an engine (Unity, Godot,
-  Unreal). Anchors new screens on one shipped game's screen, carries an existing game's UI
+  Unreal). Works from a reference to a layout wireframe, a set of UI parts, and the finished
+  screen; carries an existing game's UI
   through a visual overhaul screen by screen, and verifies the result in the running game:
-  states, focus, localisation, contrast. Use whenever the user asks to design, mock up, build,
+  states, focus, localisation, contrast. Use whenever the user asks to design, wireframe, mock up, build,
   restyle, overhaul, or review a game screen or HUD, says a game's UI looks cheap or
   inconsistent, or hands over a game screenshot as a reference. Not for non-game product UI.
-  For written specs, wireframes, or handoff documents use game-ui-spec.
+  For written specs, redlines, or handoff documents use game-ui-spec.
 ---
 
 # game-ux-ui-design
@@ -21,9 +22,27 @@ worst state. This skill is three loops around that. Take the smallest one that f
 | No look yet, or one new screen in a new game | **A. Anchor loop** |
 | A game whose UI needs a new look, not chosen yet | **B. Overhaul** — read `references/overhaul.md` first |
 | A game with at least one finished screen in the look it wants, and another screen to build or redo | **Match it**: only "Matching a finished screen" in `references/overhaul.md`. Touch that one screen: no change to shared materials or other screens, no new directions, no concept art, no outside anchor. Then C |
-| A screen to review | Capture it, then critique it with step 4 of A, against an anchor if there is one and the brief if not, then C |
+| A screen to review | Capture it, then critique it with step 6 of A, against an anchor if there is one and the brief if not, then C |
 | A small fix ("move this", "it overflows", "hard to read") | Measure or capture the fault, fix it, repeat the same check. From C take only what the change touches |
-| A request for a spec, wireframe set, or handoff | The `game-ui-spec` skill, after the screen exists |
+| A request for a written spec, redline set, or handoff | The `game-ui-spec` skill, after the screen exists |
+
+## The order for a screen
+
+Reference, wireframe, parts, screen, check. Each step settles one question, so a wrong answer is
+found while it is still cheap.
+
+| Step | Settles | Leaves behind |
+| --- | --- | --- |
+| Reference | What a good version of this screen does | The capture, and what to keep, change, and leave out |
+| Wireframe | What is on the screen, where, and how big | Boxes at the real resolution with the real words in them |
+| Concept image, only while the look is open | What it is made of | One chosen picture and its decision table |
+| Parts | How every button, panel, and row looks in every state | One sheet of finished parts, made once for the whole game |
+| Screen | Whether it works together | The wireframe filled with those parts and real data |
+| Check | Whether it holds in the running game | Captures, numbers, and a list of what was not checked |
+
+Show the user the wireframe and the parts sheet, as pictures, before composing a screen from them.
+Go on without waiting if they asked for the finished result. When the game already has parts, reuse
+them and make only what is missing. A small fix needs none of this.
 
 ## Rules that hold in every path
 
@@ -58,7 +77,7 @@ them to capture it. One hero; at most two supports that each fill one named gap.
 reading, and capture rules: `references/anchor-workflow.md`, `references/finding-anchors.md`.
 
 **No image to be had?** Then this whole loop runs against the brief. Skip `anchor add` and the
-anatomy, and never write down pixel values from memory. In step 3 write the plan only. In step 4 take
+anatomy, and never write down pixel values from memory. In step 3 write the plan only. In step 6 take
 plain captures (`ui-ref shot build.html --out round-1.png`), judge each against the brief and
 `references/game-ui-tells.md` with the nine lenses, and compare it with your previous capture
 instead of an anchor. If three rounds do not get there, the plan is wrong: rewrite it. Say in the
@@ -69,16 +88,23 @@ ui-ref anchor add captures/hades-boon.png --screen level-up --game "Hades" --cap
 ui-ref anchor add captures/other.png --screen level-up --role support --borrow "how a locked card looks"
 ```
 
-**3. Read, plan, build.** Fill in `ui_anchor/<screen>/ANATOMY.md` with measurements: region
+**3. Read and plan.** Fill in `ui_anchor/<screen>/ANATOMY.md` with measurements: region
 shares, type sizes, accent share, how states differ. **Keep** proportion, hierarchy, density,
 state logic. **Change** palette, type, material, icons, all content, from your game's fiction.
 **Drop** what only the anchor's game needs. Write the plan in a few lines: four to six named
-colours with roles, type roles, an ASCII layout, the one place the boldness goes. If the plan
-would fit any similar game unchanged, revise it. Then read `references/game-ui-tells.md` and
-build the real screen with real names, awkward real numbers, and real states, in the medium the
-user asked for (a single HTML file if none was named).
+colours with roles, type roles, the one place the boldness goes. If the plan would fit any
+similar game unchanged, revise it.
 
-**4. Compare.** Put the render beside the anchor and look at both.
+**4. Wireframe, then parts.** Draw the screen as boxes at its real resolution: every element, with
+its real words and longest values, sized from the anatomy and numbered. Settle on it what is
+missing, what can go, and what the eye meets first. Then make the parts the wireframe needs, each in every
+state it can reach, on one sheet. Both are described in `references/wireframe-and-parts.md`.
+
+**5. Build.** Read `references/game-ui-tells.md`, then fill the wireframe with the parts: real
+names, awkward real numbers, real states, in the medium the user asked for (a single HTML file
+if none was named). If the finished screen leaves the wireframe, say where and why.
+
+**6. Compare.** Put the render beside the anchor and look at both.
 
 ```bash
 ui-ref shot build/level-up.html --screen level-up            # HTML build
@@ -110,7 +136,7 @@ Then run C.
 3. **Decision table.** For each concept: element, what the game has now, follow or reject, why.
    Generated concepts invent features and redraw logos; list what was invented.
 4. **Parts bench.** Build every part and state once in the engine, beside the concept kit.
-5. **One screen to the end.** Recompose it to the concept, show concept, before, and after, get
+5. **One screen to the end.** Wireframe it from the concept and the decision table, fill it with the parts, show concept, before, and after, get
    a yes. This screen is now the anchor for the rest.
 6. **Roll out.** Swap shared materials everywhere, then recompose screen by screen, each one
    compared side by side with the finished screen. The swap alone is not the overhaul.
@@ -151,6 +177,7 @@ was not checked.
 | `references/overhaul.md` | Changing an existing game's UI, or matching a finished screen of it |
 | `references/anchor-workflow.md` | Choosing, reading, and translating an anchor |
 | `references/finding-anchors.md` | The user has no reference image |
+| `references/wireframe-and-parts.md` | Laying out a screen and making its buttons, panels, and icons |
 | `references/concept-art.md` | Generating or reading UI concept images |
 | `references/game-ui-tells.md` | Before building anything |
 | `references/feel-and-states.md` | Timing, press and selected states, focus, HUD behaviour |

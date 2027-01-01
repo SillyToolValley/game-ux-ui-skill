@@ -22,8 +22,9 @@ one edition of the lobby contract disagreed with the approved concept in all fiv
 named, and a later 13-screen edition validated with 0 errors and 0 warnings. Validation compares a
 contract with itself, not with the picture.
 
-- Build and approve the screen first with `game-ux-ui-design`, then record it here. A contract
-  written before anyone has seen the screen is a guess with a schema.
+- Lay out, build, and approve the screen first with `game-ux-ui-design`, then record it here. Its quick
+  layout wireframe comes before the screen; the contract and the redline made from it come after. A
+  contract written before anyone has seen the screen is a guess with a schema.
 - Keep one source of truth. Do not maintain a contract and a concept that disagree: when the
   approved screen changes, change the contract or retire it.
 
