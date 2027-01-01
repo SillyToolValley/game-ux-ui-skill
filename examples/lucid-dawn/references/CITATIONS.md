@@ -1,10 +1,8 @@
 # Reference citations
 
-The thumbnails under `ui/web-refs/` are **low-resolution research citations** gathered with this
-repo's `ui-ref` CLI from **[interfaceingame.com](https://interfaceingame.com)** per-game pages.
-They are included to make the example design document render and to study UI/UX patterns — **not** a
-redistributable asset pack and **not** training data. All rights remain with the original games
-and their publishers. If you are a rights holder and want a thumbnail removed, please open an issue.
+The design studied screens from **[interfaceingame.com](https://interfaceingame.com)** per-game pages,
+collected with this repo's `ui-ref` CLI. The screenshots belong to the original games and their
+publishers, so they are not in this repository; the design names each one and links to its page.
 
 ## Sources (interfaceingame.com per-game pages)
 - Hades — https://interfaceingame.com/games/hades/
@@ -16,12 +14,12 @@ and their publishers. If you are a rights holder and want a thumbnail removed, p
 - Moonlighter — https://interfaceingame.com/games/moonlighter/
 - Destiny 2 — https://interfaceingame.com/games/destiny-2/
 
-## Regenerate
+## Collect your own study copies
 ```bash
 # ui_research/urls.txt = the per-game URLs above
 ui-ref collect --browser --site interfaceingame --scroll 8 --download-gallery-assets --download-asset-limit 10
 ui-ref scan-local
-# then curate into references/ui/web-refs/<category>/ by screen type
+# then sort them by screen type, and keep them out of version control
 ```
 
 Direct survivor-like titles (Vampire Survivors / Brotato / 20 Minutes Till Dawn / Soulstone

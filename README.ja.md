@@ -23,7 +23,7 @@ Claude Code など SKILL.md に対応したエージェントが、**ゲーム**
 ```bash
 git clone https://github.com/SillyToolValley/game-ux-ui-skill
 mkdir -p your-game/.claude/skills
-cp -r game-ux-ui-skill/.claude/skills/game-ux-ui-design your-game/.claude/skills/
+cp -r game-ux-ui-skill/.claude/skills/game-ux-ui-design your-game/.claude/skills/   # 古いフォルダーがあれば先に削除
 # 仕様書も作る場合だけ：
 cp -r game-ux-ui-skill/.claude/skills/game-ui-spec your-game/.claude/skills/
 ```

@@ -26,7 +26,7 @@ Copy the skill folder into your project, or into `~/.claude/skills/` for every p
 ```bash
 git clone https://github.com/SillyToolValley/game-ux-ui-skill
 mkdir -p your-game/.claude/skills
-cp -r game-ux-ui-skill/.claude/skills/game-ux-ui-design your-game/.claude/skills/
+cp -r game-ux-ui-skill/.claude/skills/game-ux-ui-design your-game/.claude/skills/   # delete an older copy first
 # only if you also want written specifications:
 cp -r game-ux-ui-skill/.claude/skills/game-ui-spec your-game/.claude/skills/
 ```

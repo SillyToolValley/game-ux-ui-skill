@@ -11,7 +11,7 @@ Rewritten around a real overhaul of a Unity game's UI and a review of current pu
 - **Overhaul path** (`references/overhaul.md`): inventory, three directions on three views, a decision table, a parts bench in the engine, one screen to the end, roll-out, clean-up, and the failed attempts behind it. Matching one finished screen is its own shorter path.
 - **Checks in the running game** (`references/verify-in-engine.md`): capture recipes per engine, state over time, real input, never stranding the player.
 - `references/text-and-localisation.md` and `references/unity-ugui.md`.
-- `ui-ref measure`: height and contrast of one line of text in any screenshot, against the main background colour and, as an estimate, at the worst spot around the text. On synthetic backgrounds the estimate missed about one low-contrast case in eight, all small highlights behind the letters, so a pass over a busy scene is not proof. `--versus` compares two areas without colour. 8-bit, non-interlaced PNG needs no extra dependency.
+- `ui-ref measure`: height and contrast of one line of text in any screenshot, against the main background colour and, as an estimate, at the worst spot around the text. On synthetic backgrounds the estimate missed about one low-contrast case in eight, all small highlights behind the letters, so a pass over a busy scene is not proof. An outline around the letters is counted when `--text` gives the fill. A crop needs `--capture-height`. `--versus` compares two areas without colour. 8-bit, non-interlaced PNG needs no extra dependency.
 - `ui-ref audit --stress-text`: lengthens each visible piece of text of two letters or more to the low end of average translations from English and reports what no longer fits. `translate="no"` skips a label.
 - `ui-ref compare`: a Previous toggle that shows the last round.
 - `ui-ref anchor add --own-game`: for a finished screen of your own game; its template keeps the look instead of changing it.
@@ -20,9 +20,10 @@ Rewritten around a real overhaul of a Unity game's UI and a review of current pu
 
 - The critique asks for up to three gaps, each with a crop or a number, instead of exactly three; compares with the previous round; and ships the best round, not the last.
 - Judge by eye before running `audit` or `measure`.
-- **The specification pipeline is now a separate skill, `game-ui-spec`**, in English throughout. If you copied the old skill folder, copy both. `ui-ref spec` commands are unchanged.
+- **The specification pipeline is now a separate skill, `game-ui-spec`**, in English throughout. If you copied the old skill folder, delete it and copy both; files that moved would otherwise stay behind. `ui-ref spec` commands are unchanged.
 - `concept-art.md` replaces `art-concept-imagegen.md` and the art-concept brief template.
 - READMEs are shorter. Pipeline and reference-collection documentation moved to `docs/spec-pipeline.md` (four languages).
+- The Lucid Dawn example no longer contains screenshots of other companies' games. It names each screen and links to the page that shows it.
 - The Grenade showcase shows the current direction. The earlier concept images belonged to a dropped one.
 
 ### Fixed
@@ -34,6 +35,8 @@ Rewritten around a real overhaul of a Unity game's UI and a review of current pu
 - `audit` uses XAG's large-text sizes on `tv` and `desktop` as font sizes, which is an approximation, and 3:1 for disabled text. It no longer passes contrast a hair under the floor. Some builds that passed 0.5 will fail.
 - `audit` reported screen-reader-only labels as clipped, low-contrast text. It now warns that the visible words were not checked.
 - `.gitignore` would have hidden new files in `.claude/skills/game-ui-spec/`.
+- `build_pdf.py` turned relative links into full paths on the author's computer inside the PDF. They now point to `--link-base`, or are plain text without it.
+- `ui-ref compare` accepted an HTML file as a picture, failed on names with `#` or `%`, and halved ultrawide anchors. A page or picture that cannot be opened now gives a message instead of a traceback.
 
 ## [0.5.0] - 2026-11-19
 

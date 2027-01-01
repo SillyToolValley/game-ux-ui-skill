@@ -1,13 +1,13 @@
 # Lucid Dawn: Dream Survivor — Full UI/UX Design (out-game + in-game)
 
 > **Annotated-wireframe design document.** Each screen has ① the real game UI it references (web-harvested with
-> `ui-ref`, embedded inline), ② a wireframe derived from it (`wireframes/*.svg`), ③ a numbered legend
+> `ui-ref`, named and linked; the pictures are not in this repository), ② a wireframe derived from it (`wireframes/*.svg`), ③ a numbered legend
 > (every element boxed/circled with a leader line pulled outside the frame), ④ state matrix · input
 > parity · data binding, ⑤ a plain-language **UX rationale**. Editable source = this `.md`; shareables =
 > wide 16:9 PDF/DOCX (Appendix C). Companion docs: **design tokens** `lucid_dawn_ui_ux_tokens.md`,
 > **decision/number tracker** `lucid_dawn_ui_ux_decisions.md` (shared by the EN/中文/한글 versions).
 
-> **Reference sources.** Images were harvested with **Game UI Reference CLI (`ui-ref`)** from
+> **Reference sources.** The screens were studied in images harvested with **Game UI Reference CLI (`ui-ref`)** from
 > **interfaceingame.com** per-game pages (Hades · Risk of Rain 2 · Honkai: Star Rail · Slay the Spire ·
 > Returnal · Hollow Knight · Moonlighter · Destiny 2). Personal research citations, not a redistributable
 > asset pack. Index/recipe: Appendix B. Direct survivor-like patterns (Vampire Survivors/Brotato/20MTD)
@@ -91,7 +91,7 @@
 | in-run → result | `AlarmReached`/HP0/`DreamBreakAchieved` (§12-1) | I6 | HUD hidden |
 
 ### 3-1. Reference overview
-Real game UI the wireframes draw from (web-harvested). **Actual images + notes are embedded inline in each screen's `#### References`.** Direct survivor-likes (Vampire Survivors/Brotato/20MTD) aren't on interfaceingame, so patterns come from roguelites (Hades·Slay the Spire·Returnal·RoR2), action (Hollow Knight·Destiny 2), anime (Honkai: Star Rail), with direct-genre patterns in words (§B-2).
+Real game UI the wireframes draw from (web-harvested). **Each screen's `#### References` names them, links to them, and holds the notes.** Direct survivor-likes (Vampire Survivors/Brotato/20MTD) aren't on interfaceingame, so patterns come from roguelites (Hades·Slay the Spire·Returnal·RoR2), action (Hollow Knight·Destiny 2), anime (Honkai: Star Rail), with direct-genre patterns in words (§B-2).
 
 ## 4. Global component inventory
 
@@ -129,10 +129,10 @@ First impression and hub to play / options / meta / leaderboard. Convey the "cut
 #### References — real game UI this screen draws from
 *Source: ui-ref harvest — interfaceingame (main menu).*
 
-![Hades main menu](references/ui/web-refs/title-mainmenu/hades-main-menu-500x281.jpg)
+**Hades main menu** ([see its screens](https://interfaceingame.com/games/hades/))  
 **What.** Logo top-left, vertical menu (Play/Options/…) center-left, character key art right, version top-right, platform/social bottom-left. **Why.** The eye flows "logo→menu" in one column and the art sells the tone. → applied: logo(1)·menu(2)·key art(4)·version(5)·platform/license(6).
 
-![Slay the Spire main menu](references/ui/web-refs/title-mainmenu/slay-the-spire-main-menu-500x281.jpg)
+**Slay the Spire main menu** ([see its screens](https://interfaceingame.com/games/slay-the-spire/))  
 **What.** Few menu items over a large backdrop. **Why.** Minimal items lower first-entry load. → applied: keep menu(2) short.
 
 > Words: GDD §13-3 #1 (license/official-confusion) → reserve an explicit **platform/license line (6)** on the main screen.
@@ -213,10 +213,10 @@ Show how each character "wakes from the dream" differs (§5) and let the player 
 #### References
 *Source: ui-ref harvest — interfaceingame (character).*
 
-![Honkai: Star Rail / Destiny 2 character screens](references/ui/web-refs/character-select/destiny-2-character-500x281.jpg)
+**Honkai: Star Rail / Destiny 2 character screens** ([see its screens](https://interfaceingame.com/games/destiny-2/))  
 **What.** Portrait grid/list with rarity & lock state, a focused 3D character, a right info card (name/desc/stats). **Why.** Grid+lock/rarity shows ownership & playstyle at a glance; left/center/right makes "browse + compare" natural. → applied: list(2)·lock(3)·3D preview(4)·name/archetype(5)·core stats(6)·weapon/passive/ult(7).
 
-![Slay the Spire choose your character](references/ui/web-refs/character-select/slay-the-spire-choose-your-character-500x281.jpg)
+**Slay the Spire choose your character** ([see its screens](https://interfaceingame.com/games/slay-the-spire/))  
 **What.** Few characters as large cards with a one-line playstyle. **Why.** With a small roster, a big preview + summary aids choice. → applied: VS 2-character big preview.
 
 > Words: the key difference here is **evade feel**, so dash distance/cooldown/safe-time/lucid-window go to the front of the stats (§4-3).
@@ -313,10 +313,10 @@ Pick the stage (VS: LD-001 Sleeping Room) and difficulty (Sleepy–Lucid), and s
 #### References
 *Source: ui-ref harvest — interfaceingame (map/level).*
 
-![Hades map (node path)](references/ui/web-refs/stage-map/hades-map-500x281.jpg)
+**Hades map (node path)** ([see its screens](https://interfaceingame.com/games/hades/))  
 **What.** Progress nodes/paths + a reward preview per node. **Why.** Show what's coming (foes/reward) before choosing. → applied: stage list(2)·info(4).
 
-![Hollow Knight map](references/ui/web-refs/stage-map/hollow-knight-map-500x281.jpg)
+**Hollow Knight map** ([see its screens](https://interfaceingame.com/games/hollow-knight/))  
 **What.** Current vs locked regions on a map. **Why.** Convey unlock state spatially. → applied: lock/select mark(3).
 
 > Words: difficulty(5) changes not just HP but purify requirement · threat · reward multipliers (§2-4) → info panel updates with difficulty.
@@ -408,10 +408,10 @@ Group gameplay/display/audio/UI-accessibility/controls options (incl. GDD §9-3 
 #### References
 *Source: ui-ref harvest — interfaceingame (settings).*
 
-![Risk of Rain 2 audio settings](references/ui/web-refs/settings/risk-of-rain-2-audio-500x281.jpg)
+**Risk of Rain 2 audio settings** ([see its screens](https://interfaceingame.com/games/risk-of-rain-2/))  
 **What.** Top tabs (Gameplay/Keyboard/Controller/Audio/Video/Graphics), left sliders/toggles, right description, bottom Back/Revert. **Why.** Tabs + left control + right description is the low-learning standard. → applied: tabs(1)·options(2·3)·description(4)·bottom(6).
 
-![Hades display settings](references/ui/web-refs/settings/hades-display-500x281.jpg)
+**Hades display settings** ([see its screens](https://interfaceingame.com/games/hades/))  
 **What.** Per-item current value + left/right adjust. **Why.** Slider/stepper makes value changes clear. → applied: option control(3).
 
 > Words: highlight a dedicated **accessibility group(5)** — colorblind palette · screenshake · flash · post-processing · hit-judgment display · cut-in simplify · auto-aim bias · lucid-evade assist · subtitles (§9-3).
@@ -493,10 +493,10 @@ Between runs, spend currency (dream shards/stardust/lucid core, §2-3) to **unlo
 #### References
 *Source: ui-ref harvest — interfaceingame (skill tree / collection).*
 
-![Hades Mirror of Night (permanent upgrades)](references/ui/web-refs/skill-tree/hades-mirror-of-night-500x281.jpg)
+**Hades Mirror of Night (permanent upgrades)** ([see its screens](https://interfaceingame.com/games/hades/))  
 **What.** Upgrade rows (name+effect+level pips+MAX), currency top-right, selected item desc bottom-right. **Why.** Rows+currency+desc make "what costs what" clear. → applied: unlock list(3)·item(4)·currency(2)·desc(5)·unlock button(6).
 
-![Slay the Spire collection (codex)](references/ui/web-refs/inventory/slay-the-spire-collection-500x281.jpg)
+**Slay the Spire collection (codex)** ([see its screens](https://interfaceingame.com/games/slay-the-spire/))  
 **What.** Collected items/cards grid. **Why.** Codex collection progress. → applied: codex tab (C-LIST).
 
 > Words: **no cash purchase button/price** — every unlock spends play-earned currency only (§10). This is the deliberate difference from a typical shop screen.
@@ -582,7 +582,7 @@ Show GDD §10 records (Dream Break Time, boss splits, hidden-boss unlock time, n
 #### References
 *Source: no direct leaderboard capture on the harvest games; rank-table composition derived from a result stats panel.*
 
-![Risk of Rain 2 result (stats table composition)](references/ui/web-refs/results/risk-of-rain-2-defeat-500x281.jpg)
+**Risk of Rain 2 result (stats table composition)** ([see its screens](https://interfaceingame.com/games/risk-of-rain-2/))  
 **What.** A left stats panel listing per-item numbers line-aligned. **Why.** Line-aligned tables compare many numbers fastest. → applied: rank table(4)·my-rank highlight(5) row structure.
 
 > Words: a real leaderboard capture can be added later from Game UI Database `Leaderboards & Ranking` (scrn=55) — see Appendix B (note the GUIDB headless limit). Filter(2)·record type(3)·my-rank(5) are derived from common leaderboard patterns in words.
@@ -664,10 +664,10 @@ Let the player read **time left · survival · resources · progress** without m
 #### References
 *Source: ui-ref harvest — interfaceingame (HUD).*
 
-![Hades combat HUD](references/ui/web-refs/hud/hades-fight-500x281.jpg)
+**Hades combat HUD** ([see its screens](https://interfaceingame.com/games/hades/))  
 **What.** Minimal chrome, top-left HP/resource, bottom-right ability. **Why.** Push HUD to the edges and keep center clear for combat legibility. → applied: clear center, minimal chrome; vitals top-left (2·3·4·5), skills/ult bottom (8·9).
 
-![Hades in-game](references/ui/web-refs/hud/hades-in-game-500x281.jpg)
+**Hades in-game** ([see its screens](https://interfaceingame.com/games/hades/))  
 **What.** Resource/cooldown shown as radials/gauges. **Why.** Read resource/cooldown without text. → applied: skill radial(8)·ult gauge(9).
 
 > Words: timers usually sit **top-center/top-right**, but here it's an **alarm clock (diegetic) fixed top-left** (deliberate exception — see UX rationale). XP = a thin full-width strip at the very top.
@@ -775,7 +775,7 @@ Add **boss HP · phase · shield-crack/groggy · counter window** without losing
 #### References
 *Source: ui-ref harvest — interfaceingame; boss-bar takeover from words (no clean boss-bar capture this run).*
 
-![Returnal status / threat display](references/ui/web-refs/hud/returnal-status-500x281.png)
+**Returnal status / threat display** ([see its screens](https://interfaceingame.com/games/returnal/))  
 **What.** Enemy/threat status emphasized separately from the player HUD. **Why.** Surface "the chance to break it". → applied: shield-crack/groggy(11)·counter window(12).
 
 > **Deliberate exception (important):** the survivor-like standard is "timer top-center → boss HP takes that slot". Here the timer is an **alarm clock (a world object), fixed top-left**. Instead the **top-center slot is left empty in normal play and owned by the boss HP bar in a fight** (same physical slot shared over time). Safeguards: ① the alarm clock stays top-left during boss fights; ② in a hidden-boss fight, per §4-1 the **time-left is inset into the boss bar**. Boss-bar = top-center, segmented at HP55% phase (§7-1), with the boss NAME (LoL Swarm / GUIDB pattern, §B-2).
@@ -858,10 +858,10 @@ At level-up, **freeze combat** and pick one of 3 cards to grow the build — rea
 #### References
 *Source: ui-ref harvest — interfaceingame (boon/card pick).*
 
-![Slay the Spire choose a card](references/ui/web-refs/levelup-reward/slay-the-spire-choose-a-card-500x281.png)
+**Slay the Spire choose a card** ([see its screens](https://interfaceingame.com/games/slay-the-spire/))  
 **What.** Card grid, hover tooltip with effect, "Choose a Card" prompt, currency top. **Why.** Card = icon+name+effect reads in 1s; hover gives detail. → applied: cards(4)·rarity(5)·delta/desc(6)·prompt(7).
 
-![Hades reward room (Well of Charon)](references/ui/web-refs/levelup-reward/hades-well-of-charon-500x281.jpg)
+**Hades reward room (Well of Charon)** ([see its screens](https://interfaceingame.com/games/hades/))  
 **What.** Reward candidates as cards/icons with short effects. **Why.** Reward clarity. → applied: concise card effects.
 
 > Words: **pause + 3–4 cards** (Vampire Survivors), **choice clarity + rarity color** (Hades), **review current build while choosing** (the 20MTD gap) → current-build panel (3).
@@ -951,10 +951,10 @@ Right after a boss/seal-trial kill, **grant the skill point**, then run **① sk
 #### References
 *Source: ui-ref harvest — interfaceingame (skill tree / reward).*
 
-![Hades Mirror of Night (nodes + description)](references/ui/web-refs/skill-tree/hades-mirror-of-night-500x281.jpg)
+**Hades Mirror of Night (nodes + description)** ([see its screens](https://interfaceingame.com/games/hades/))  
 **What.** Upgrade rows/nodes, currency top-right, selected-item desc bottom-right. **Why.** Nodes+desc confirm effect/cost/prereq. → applied: node graph(4)·node state(5)·node info(6)·skill point(2).
 
-![Slay the Spire rewards](references/ui/web-refs/levelup-reward/slay-the-spire-rewards-500x281.jpg)
+**Slay the Spire rewards** ([see its screens](https://interfaceingame.com/games/slay-the-spire/))  
 **What.** Reward items as a card/list to pick. **Why.** Reuse the same card grammar for the 4-item pick. → applied: 4-pick (C-CARD, 4 cards, Rare guaranteed).
 
 > Words: separate permanent growth (tree) from run reward (items) **by step** (§12-3); no nodes in the 4-pick.
@@ -1051,7 +1051,7 @@ Mid-combat ESC/Start freezes the field; choose resume/settings/controls/main/qui
 #### References
 *Source: ui-ref harvest — interfaceingame (pause).*
 
-![Risk of Rain 2 paused](references/ui/web-refs/pause/risk-of-rain-2-paused-500x281.jpg)
+**Risk of Rain 2 paused** ([see its screens](https://interfaceingame.com/games/risk-of-rain-2/))  
 **What.** A dimmed field with a center vertical menu (Resume/Settings/Quit to Menu/Quit to Desktop). **Why.** Pause is best as a short center vertical menu — resume fast or leave. → applied: dim(1)·center menu(2)·highlight(3)·input(5).
 
 > Words: add a **run summary(4)** (time/purify/seal) to re-orient on resume; main/quit lose progress → confirm.
@@ -1134,10 +1134,10 @@ Close the run with the **emotion matching how it ended**, show **final build and
 #### References
 *Source: ui-ref harvest — interfaceingame (results).*
 
-![Risk of Rain 2 defeat](references/ui/web-refs/results/risk-of-rain-2-defeat-500x281.jpg)
+**Risk of Rain 2 defeat** ([see its screens](https://interfaceingame.com/games/risk-of-rain-2/))  
 **What.** "Defeat!" title, left Stats panel (time/kills/damage…), right Info (class/killed-by/Items Collected/Unlocked), Continue. **Why.** Separate build (items/unlocks) from stats (records) so neither cramps. → applied: ending badge(1)·final build(3)·run stats(4)·currency/unlock(6).
 
-![Hades game over](references/ui/web-refs/results/hades-game-over-500x281.jpg)
+**Hades game over** ([see its screens](https://interfaceingame.com/games/hades/))  
 **What.** A failure screen with reached records. **Why.** Even failure closes with a reached point / next goal. → applied: FailedWake branch (2) + next goal.
 
 > Words: **results must partition build vs stats** (Brotato). Dream Break = triumphant, Dawn Wake = relief, Failed = calm — same screen, different emotion.
@@ -1283,7 +1283,7 @@ The UX rationale sections reason with the frameworks below but never name them i
 | Xbox XAG; IGDA GASIG Top Ten; Game Accessibility Guidelines | color-independence, subtitles, shake/flash toggles, remap, difficulty/speed |
 
 ## Appendix B. Reference index / harvest recipe
-- Harvested with **Game UI Reference CLI (`ui-ref`)** from **interfaceingame.com** per-game pages: Hades · Risk of Rain 2 · Honkai: Star Rail · Slay the Spire · Returnal · Hollow Knight · Moonlighter · Destiny 2. Curated by screen type into `references/ui/web-refs/<category>/`. Personal research citations, not a redistributable asset pack. Manifest: `ui_research/manifests/local_ui_refs_manifest.md`.
+- Harvested with **Game UI Reference CLI (`ui-ref`)** from **interfaceingame.com** per-game pages: Hades · Risk of Rain 2 · Honkai: Star Rail · Slay the Spire · Returnal · Hollow Knight · Moonlighter · Destiny 2. The images stayed on the designer's machine and are not in this repository.
 
 ```bash
 # one-time: pip install playwright && playwright install chromium

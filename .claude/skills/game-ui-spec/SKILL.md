@@ -66,7 +66,7 @@ ui-ref init --project-name "<game>"
 ui-ref spec init --project-name "<game>" --locale <locale>
 ```
 
-Both can be re-run; `spec init --force` refreshes starter metadata and keeps authored content.
+`ui-ref init` can be re-run. A second `spec init` stops unless you add `--force`, which refreshes starter metadata and keeps authored content.
 
 ### EVIDENCE: register references
 

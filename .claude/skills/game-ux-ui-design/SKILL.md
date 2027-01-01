@@ -129,7 +129,7 @@ it; call it a finished mock-up, not a finished screen. Before calling a screen i
   everywhere. Every screen can be left, and closing it brings back what was underneath.
 - **Languages.** The ones the game ships, longest first, with the largest dynamic values.
   `references/text-and-localisation.md`.
-- **Pixels.** Text height and contrast measured on native-size crops, over the brightest and
+- **Pixels.** Text height and contrast measured on full captures at native size, over the brightest and
   darkest level: `ui-ref measure capture.png --box x,y,w,h --platform handheld`. Floors:
   `references/platform-numbers.md`.
 

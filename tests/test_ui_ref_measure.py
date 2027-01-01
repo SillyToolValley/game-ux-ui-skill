@@ -165,6 +165,42 @@ class MeasureTests(unittest.TestCase):
                     rows[y][start:start + 4] = [white] * 4
             self.assertFalse(measure.measure_text(rows, white)["text_found"])
 
+    def test_closed_syllable_and_hyphen_are_not_a_button(self) -> None:
+        white, blue = (255, 255, 255), (47, 109, 181)
+        rows = [[blue] * 90 for _ in range(60)]
+        for y in range(10, 26):  # a bold closed box, wider than tall, over a stem: the shape of 모
+            for x in range(10, 44):
+                if y < 17 or y > 18 or x < 17 or x > 36:
+                    rows[y][x] = white
+        for y in range(26, 50):
+            rows[y][24:30] = [white] * 6
+        for y in range(28, 36):
+            rows[y][56:78] = [white] * 22
+        self.assertTrue(measure.measure_text(rows, white)["text_found"])
+
+    def test_outline_is_what_counts_for_outlined_text(self) -> None:
+        white, green, ink = (255, 255, 255), (0, 138, 0), (5, 10, 40)
+        rows = [[green] * 70 for _ in range(40)]
+        for start in (12, 30, 48):
+            for y in range(8, 32):
+                rows[y][start:start + 10] = [ink] * 10
+            for y in range(11, 29):
+                rows[y][start + 3:start + 7] = [white] * 4
+        result = measure.measure_text(rows, white)
+        self.assertLess(result["contrast"], 4.6)
+        self.assertGreater(result["contrast_outline"], 15)
+        self.assertNotIn("contrast_outline", measure.measure_text(label(CREAM, NAVY), CREAM))
+
+    def test_height_is_not_judged_on_a_crop(self) -> None:
+        (self.root / "crop.png").write_bytes(encode_png(label(CREAM, NAVY)))
+        size = label(CREAM, NAVY)
+        box = ("crop.png", "--box", f"0,0,{len(size[0])},{len(size)}", "--platform", "handheld")
+        code, output = self.run_cli(*box)
+        self.assertEqual(code, 1)
+        self.assertIn("looks like a crop", output)
+        code, output = self.run_cli(*box, "--capture-height", "720")
+        self.assertEqual(code, 0, output)
+
     def test_faint_strokes_are_not_taken_for_background(self) -> None:
         white, dark, faint = (255, 255, 255), (24, 24, 24), (125, 125, 125)
         rows = [[dark] * 70 for _ in range(34)]

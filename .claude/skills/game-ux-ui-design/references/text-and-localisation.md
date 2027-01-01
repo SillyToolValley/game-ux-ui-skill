@@ -22,7 +22,8 @@ width.
 
 `ui-ref audit build.html --stress-text` lengthens each visible piece of text
 of two letters or more to the **low** end of this table and
-reports text that leaves a box it was inside before. It skips numbers and anything marked
+reports text that leaves a box it was inside before. A label that runs into its neighbour inside one
+wide row is not reported, so look at the lengthened screen too. It skips numbers and anything marked
 `translate="no"`, which suits names, logos, and codes. A pass is a first check, not a translation.
 
 ## Fixing overflow

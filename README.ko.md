@@ -25,7 +25,7 @@ Claude Code를 비롯해 SKILL.md를 읽는 AI 에이전트가 **게임** UI(HUD
 ```bash
 git clone https://github.com/SillyToolValley/game-ux-ui-skill
 mkdir -p your-game/.claude/skills
-cp -r game-ux-ui-skill/.claude/skills/game-ux-ui-design your-game/.claude/skills/
+cp -r game-ux-ui-skill/.claude/skills/game-ux-ui-design your-game/.claude/skills/   # 예전 폴더가 있으면 먼저 지웁니다
 # 명세 문서도 만들 때만:
 cp -r game-ux-ui-skill/.claude/skills/game-ui-spec your-game/.claude/skills/
 ```

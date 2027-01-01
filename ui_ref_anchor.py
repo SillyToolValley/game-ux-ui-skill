@@ -24,6 +24,7 @@ import re
 import shutil
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 from typing import Any
 
 MAX_SUPPORTS = 2
@@ -120,6 +121,10 @@ class BrowserUnavailable(RuntimeError):
     pass
 
 
+class BrowserError(BrowserUnavailable):
+    """The browser runs, but the page or the picture did not load."""
+
+
 def _with_page(viewport: tuple[int, int], work: Any, scale: float = 1.0) -> Any:
     try:
         from playwright.sync_api import sync_playwright  # type: ignore
@@ -145,6 +150,8 @@ def _with_page(viewport: tuple[int, int], work: Any, scale: float = 1.0) -> Any:
                 viewport={"width": viewport[0], "height": viewport[1]}, device_scale_factor=scale
             )
             return work(context.new_page())
+        except Exception as exc:
+            raise BrowserError(f"The browser could not do this: {str(exc).splitlines()[0]}") from exc
         finally:
             browser.close()
 
@@ -324,7 +331,8 @@ TODO
 """
 
 
-def critique_template(screen: str, number: int, game: str, previous: bool = True) -> str:
+def critique_template(screen: str, number: int, game: str, previous: bool = True, own_game: bool = False) -> str:
+    originality = "skip: the anchor is your own screen | n/a | | n/a | |" if own_game else "our fiction, our assets, not a clone | n/a | | | |"
     if number == 1:
         against = "First round: nothing to compare."
     elif previous:
@@ -346,7 +354,7 @@ ships at, before you run `audit` or `measure`. Record what you see.
 | 6 | Material: shape language, edges, texture | | | | |
 | 7 | Readability at shipping size and distance | | | | |
 | 8 | Game-UI tells (see references/game-ui-tells.md) | | | | |
-| 9 | Originality: our fiction, our assets, not a clone | n/a | | | |
+| 9 | Originality: {originality}
 
 Verdict is one of: `matches bar`, `below bar`, `not assessed`.
 
@@ -675,7 +683,8 @@ def start_round(root: Path, folder: Path, candidate: Path, note: str = "", slot:
     cli.write_text(round_dir / "compare.html", html)
     critique = round_dir / "critique.md"
     if not critique.exists():
-        cli.write_text(critique, critique_template(folder.name, number, str(hero.get("game") or ""), previous is not None))
+        cli.write_text(critique, critique_template(folder.name, number, str(hero.get("game") or ""), previous is not None,
+                                                 bool(hero.get("own_game"))))
     cli.write_json(round_dir / "round.json", {
         "round": number, "created_at": cli.now_iso(), "candidate": stored.name,
         "candidate_sha256": cli.file_sha256(stored), "width": dims[0] if dims else None,
@@ -708,7 +717,7 @@ def command_shot(args: argparse.Namespace) -> int:
         hero = load_anchor(folder).get("hero") or {}
         if viewport is None and hero.get("width") and hero.get("height"):
             width, height = int(hero["width"]), int(hero["height"])
-            if width > 2560:  # keep CSS pixels sane for 4K anchors
+            if width > 2560 and height > 1600:  # keep CSS pixels sane for 4K anchors; an ultrawide stays as it is
                 width, height = width // 2, height // 2
             viewport = (width, height)
     viewport = viewport or (1920, 1080)
@@ -735,6 +744,8 @@ def command_compare(args: argparse.Namespace) -> int:
     candidate = candidate if candidate.is_absolute() else (root / candidate)
     if not candidate.is_file():
         raise SystemExit(f"Candidate image not found: {args.candidate}")
+    if candidate.suffix.lower() not in cli.IMAGE_EXTS:
+        raise SystemExit(f"{candidate.name} is not an image. For an HTML build use `ui-ref shot`, which also starts the round.")
     if args.screen:
         _, base = anchor_root(args)
         start_round(root, screen_dir(base, args.screen), candidate)
@@ -746,7 +757,13 @@ def command_compare(args: argparse.Namespace) -> int:
     if not against.is_file():
         raise SystemExit(f"Anchor image not found: {args.against}")
     out = cli.resolve_under_root(root, args.out)
-    rel = lambda p: os.path.relpath(str(p.resolve()), str(out.parent.resolve())).replace("\\", "/")
+
+    def rel(path: Path) -> str:
+        try:
+            return quote(os.path.relpath(path.resolve(), out.parent.resolve()).replace("\\", "/"))
+        except ValueError:  # another drive on Windows
+            return path.resolve().as_uri()
+
     cli.write_text(out, compare_html(f"{against.stem} vs {candidate.stem}", rel(against), rel(candidate),
                                      against.name, candidate.name, _safe_palette(against), _safe_palette(candidate), ""))
     print(f"Comparison sheet: {cli.rel_to_root(root, out)}")
@@ -1022,7 +1039,7 @@ def register_anchor_commands(sub: Any) -> None:
     shot.add_argument("target", help="HTML file or http(s) URL of your build.")
     shot.add_argument("--screen", default=None, help="Screen id: saves into the next round and writes the comparison sheet.")
     shot.add_argument("--out", default=None, help="Output PNG path (inside the project).")
-    shot.add_argument("--viewport", default=None, help="WIDTHxHEIGHT. Default: the anchor's size, else 1920x1080.")
+    shot.add_argument("--viewport", default=None, help="WIDTHxHEIGHT. Default: the anchor's size (half of it for a 4K anchor), else 1920x1080.")
     shot.add_argument("--selector", default=None, help="Capture only this CSS selector.")
     shot.add_argument("--wait", type=int, default=400, help="Milliseconds to wait after load. Default 400.")
     shot.add_argument("--scale", type=float, default=1.0, help="Device scale factor. Default 1.")

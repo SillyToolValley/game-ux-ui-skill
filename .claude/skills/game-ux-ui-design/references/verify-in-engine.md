@@ -34,12 +34,15 @@ all broken" when the screens themselves were fine, and re-shooting in play found
   main background colour, and an estimate for the worst spot from the pixels around the letters. A
   flat picture does not hold what is behind a letter, and stray pixels are skipped, so a pass over
   a busy scene is not proof: on made-up backgrounds it missed about one low-contrast case in eight, all
-  small highlights behind the letters. Act on a fail; look at a pass. Text under 16 px can read lower than it is. Box one
-  line in one colour and size, with a few pixels around it: in "LEVEL 12" with a grey number, the
+  small highlights behind the letters. Act on a fail; look at a pass. Text under 16 px can read lower than it is. Give it the whole
+  screen, not a crop: the height floor depends on the screen height (`--capture-height` for a crop). Box one
+  line in one colour and size; lettering filled with a gradient cannot be measured. Keep a few pixels around it: in "LEVEL 12" with a grey number, the
   number needs its own box. It cannot see a mix: a tiny "1" after a big "100" passes at the size of
   the big one. Without `--platform` the height is reported and not judged. If one line
   is refused because its letters have separate parts, such as an accent or 목, add `--single-line`. Look at the two colours it prints: an outline, a
-  glow, or a busy scene can make it pick the wrong one. `--versus x,y,w,h` compares two areas in greyscale.
+  glow, or a busy scene can make it pick the wrong one. For outlined text give the fill with `--text`; the
+  outline is then counted. An outline thinner than about 2 px blends into the scene where it falls between
+  pixels, so the number reads lower than the eye does: zoom in before acting on that fail. `--versus x,y,w,h` compares two areas in greyscale.
 - Check "which one is me?" in greyscale against the real floor. A yellow self-marker measured 185
   out of 255 on a wooden floor at 184: gone. A dark edge and a different ring shape per team fixed
   it.

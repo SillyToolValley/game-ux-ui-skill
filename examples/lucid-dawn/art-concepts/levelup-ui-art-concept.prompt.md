@@ -6,8 +6,7 @@ Input context:
 
 - Wireframe: `../wireframes/levelup.png`
 - Design section: `../lucid_dawn_ui_ux_design.en.md` §5.I3
-- References: `../references/ui/web-refs/levelup-reward/slay-the-spire-choose-a-card-500x281.png`,
-  `../references/ui/web-refs/levelup-reward/hades-well-of-charon-500x281.jpg`
+- References: the Slay the Spire card choice and the Hades Well of Charon screens (see `../references/CITATIONS.md`)
 - Tokens: `../lucid_dawn_ui_ux_tokens.md`
 
 Prompt:

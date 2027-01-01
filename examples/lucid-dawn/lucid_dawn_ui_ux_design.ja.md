@@ -1,13 +1,13 @@
 # Lucid Dawn: Dream Survivor — UI/UX デザインドキュメント 全編（アウトゲーム + インゲーム）
 
 > **注釈付きワイヤーフレームデザインドキュメント。** 各画面には ① 参考にした実ゲーム UI（`ui-ref` で
-> Web から収集し、インラインで埋め込み）、② それを基に起こしたワイヤーフレーム（`wireframes/*.svg`）、③ 番号付き凡例
+> Web から収集。名前とリンクのみ記載し、画像はこのリポジトリに含まない）、② それを基に起こしたワイヤーフレーム（`wireframes/*.svg`）、③ 番号付き凡例
 > （各要素を枠/丸で囲み、リーダー線をフレーム外へ引き出す）、④ 状態マトリクス・入力
 > パリティ・データバインディング、⑤ 平易な言葉による **UX 設計意図**。編集用ソース = この `.md`、共有用 =
 > 横長 16:9 の PDF/DOCX（Appendix C）。関連ドキュメント: **デザイントークン** `lucid_dawn_ui_ux_tokens.md`、
 > **意思決定/数値トラッカー** `lucid_dawn_ui_ux_decisions.md`（EN/中文/한글 版で共有）。
 
-> **参照ソース。** 画像は **Game UI Reference CLI（`ui-ref`）** を用いて
+> **参照ソース。** 参照した画像は **Game UI Reference CLI（`ui-ref`）** を用いて
 > **interfaceingame.com** のゲーム別ページから収集した（Hades · Risk of Rain 2 · Honkai: Star Rail · Slay the Spire ·
 > Returnal · Hollow Knight · Moonlighter · Destiny 2）。これは個人的な調査引用であり、再配布可能な
 > アセットパックではない。索引/レシピ: Appendix B。直接の survivor-like パターン（Vampire Survivors/Brotato/20MTD）
@@ -91,7 +91,7 @@
 | in-run → result | `AlarmReached`/HP0/`DreamBreakAchieved`（§12-1） | I6 | HUD 非表示 |
 
 ### 3-1. 参照概観
-ワイヤーフレームが基にした実ゲーム UI（Web 収集）。**実画像 + メモは各画面の `#### References` にインライン埋め込み。** 直接の survivor-like（Vampire Survivors/Brotato/20MTD）は interfaceingame に無いため、パターンはローグライト（Hades·Slay the Spire·Returnal·RoR2）、アクション（Hollow Knight·Destiny 2）、アニメ系（Honkai: Star Rail）から取り、直接ジャンルのパターンは文章で示す（§B-2）。
+ワイヤーフレームが基にした実ゲーム UI（Web 収集）。**各画面の `#### References` に名前、リンク、メモを記載。** 直接の survivor-like（Vampire Survivors/Brotato/20MTD）は interfaceingame に無いため、パターンはローグライト（Hades·Slay the Spire·Returnal·RoR2）、アクション（Hollow Knight·Destiny 2）、アニメ系（Honkai: Star Rail）から取り、直接ジャンルのパターンは文章で示す（§B-2）。
 
 ## 4. グローバルコンポーネント一覧
 
@@ -129,10 +129,10 @@
 #### 参照 — この画面が参考にした実ゲーム UI
 *出典: ui-ref による収集 — interfaceingame（メインメニュー）。*
 
-![Hades メインメニュー](references/ui/web-refs/title-mainmenu/hades-main-menu-500x281.jpg)
+**Hades メインメニュー** ([画面を見る](https://interfaceingame.com/games/hades/))  
 **内容.** 左上にロゴ、中央左に縦型メニュー（Play/Options/…）、右にキャラクターのキーアート、右上にバージョン、左下にプラットフォーム/SNS。**理由.** 視線が「ロゴ→メニュー」と 1 列で流れ、アートがトーンを売り込む。→ 適用: ロゴ(1)·メニュー(2)·キーアート(4)·バージョン(5)·プラットフォーム/ライセンス(6)。
 
-![Slay the Spire メインメニュー](references/ui/web-refs/title-mainmenu/slay-the-spire-main-menu-500x281.jpg)
+**Slay the Spire メインメニュー** ([画面を見る](https://interfaceingame.com/games/slay-the-spire/))  
 **内容.** 大きな背景の上に少数のメニュー項目。**理由.** 項目が少ないほど初回進入の負荷が下がる。→ 適用: メニュー(2) を短く保つ。
 
 > 文章で: GDD §13-3 #1（ライセンス/公式との混同）→ メイン画面に明示的な **プラットフォーム/ライセンス行(6)** を確保する。
@@ -213,10 +213,10 @@ VS で協力を非表示にするか、グレー表示にするか（現状グ�
 #### 参照
 *出典: ui-ref による収集 — interfaceingame（キャラクター）。*
 
-![Honkai: Star Rail / Destiny 2 キャラクター画面](references/ui/web-refs/character-select/destiny-2-character-500x281.jpg)
+**Honkai: Star Rail / Destiny 2 キャラクター画面** ([画面を見る](https://interfaceingame.com/games/destiny-2/))  
 **内容.** レアリティとロック状態を持つポートレートのグリッド/リスト、フォーカスされた 3D キャラクター、右の情報カード（名前/説明/ステータス）。**理由.** グリッド+ロック/レアリティで所持状況とプレイスタイルがひと目で分かり、左/中央/右で「閲覧 + 比較」が自然になる。→ 適用: リスト(2)·ロック(3)·3D プレビュー(4)·名前/アーキタイプ(5)·コアステータス(6)·武器/パッシブ/アルト(7)。
 
-![Slay the Spire キャラクター選択](references/ui/web-refs/character-select/slay-the-spire-choose-your-character-500x281.jpg)
+**Slay the Spire キャラクター選択** ([画面を見る](https://interfaceingame.com/games/slay-the-spire/))  
 **内容.** 少数のキャラクターを大きなカードで、1 行のプレイスタイル付きで表示。**理由.** ロスターが小さい場合、大きなプレビュー + 概要が選択を助ける。→ 適用: VS の 2 キャラを大きくプレビュー。
 
 > 文章で: ここでの鍵となる違いは **回避の手応え** なので、ダッシュ距離/クールダウン/安全時間/ルシッドウィンドウをステータスの先頭に置く（§4-3）。
@@ -313,10 +313,10 @@ VS で協力を非表示にするか、グレー表示にするか（現状グ�
 #### 参照
 *出典: ui-ref による収集 — interfaceingame（マップ/レベル）。*
 
-![Hades マップ（ノードパス）](references/ui/web-refs/stage-map/hades-map-500x281.jpg)
+**Hades マップ（ノードパス）** ([画面を見る](https://interfaceingame.com/games/hades/))  
 **内容.** 進行ノード/パス + ノードごとの報酬プレビュー。**理由.** 選ぶ前に何が来るか（敵/報酬）を示す。→ 適用: ステージリスト(2)·情報(4)。
 
-![Hollow Knight マップ](references/ui/web-refs/stage-map/hollow-knight-map-500x281.jpg)
+**Hollow Knight マップ** ([画面を見る](https://interfaceingame.com/games/hollow-knight/))  
 **内容.** マップ上の現在地 vs ロック領域。**理由.** アンロック状態を空間的に伝える。→ 適用: ロック/選択印(3)。
 
 > 文章で: 難易度(5) は HP だけでなく浄化要件·脅威·報酬倍率を変える（§2-4）→ 情報パネルは難易度に応じて更新する。
@@ -408,10 +408,10 @@ VS は LD-001 のみプレイ可、他はロックプレビュー。Lucid 難易
 #### 参照
 *出典: ui-ref による収集 — interfaceingame（設定）。*
 
-![Risk of Rain 2 音声設定](references/ui/web-refs/settings/risk-of-rain-2-audio-500x281.jpg)
+**Risk of Rain 2 音声設定** ([画面を見る](https://interfaceingame.com/games/risk-of-rain-2/))  
 **内容.** 上部タブ（Gameplay/Keyboard/Controller/Audio/Video/Graphics）、左にスライダー/トグル、右に説明、下部に Back/Revert。**理由.** タブ + 左に操作 + 右に説明 は学習コストの低い標準形。→ 適用: タブ(1)·オプション(2·3)·説明(4)·下部(6)。
 
-![Hades 表示設定](references/ui/web-refs/settings/hades-display-500x281.jpg)
+**Hades 表示設定** ([画面を見る](https://interfaceingame.com/games/hades/))  
 **内容.** 項目ごとの現在値 + 左右での調整。**理由.** スライダー/ステッパーで値の変化が明確になる。→ 適用: オプション操作(3)。
 
 > 文章で: 専用の **アクセシビリティグループ(5)** を強調する — 色覚パレット · 画面揺れ · 閃光 · ポストプロセス · 当たり判定表示 · カットイン簡略化 · オートエイム バイアス · ルシッド回避アシスト · 字幕（§9-3）。
@@ -493,10 +493,10 @@ VS は LD-001 のみプレイ可、他はロックプレビュー。Lucid 難易
 #### 参照
 *出典: ui-ref による収集 — interfaceingame（スキルツリー / コレクション）。*
 
-![Hades Mirror of Night（恒久強化）](references/ui/web-refs/skill-tree/hades-mirror-of-night-500x281.jpg)
+**Hades Mirror of Night（恒久強化）** ([画面を見る](https://interfaceingame.com/games/hades/))  
 **内容.** 強化行（名前+効果+レベルピップ+MAX）、右上に通貨、右下に選択項目の説明。**理由.** 行+通貨+説明で「何に何が要るか」が明確。→ 適用: アンロックリスト(3)·項目(4)·通貨(2)·説明(5)·アンロックボタン(6)。
 
-![Slay the Spire コレクション（図鑑）](references/ui/web-refs/inventory/slay-the-spire-collection-500x281.jpg)
+**Slay the Spire コレクション（図鑑）** ([画面を見る](https://interfaceingame.com/games/slay-the-spire/))  
 **内容.** 収集したアイテム/カードのグリッド。**理由.** 図鑑の収集進捗。→ 適用: 図鑑タブ（C-LIST）。
 
 > 文章で: **現金購入ボタン/価格は一切無い** — すべてのアンロックはプレイで得た通貨のみを使う（§10）。これが通常のショップ画面との意図的な違いだ。
@@ -582,7 +582,7 @@ GDD §10 の記録（Dream Break Time、ボススプリット、隠しボスア�
 #### 参照
 *出典: 収集対象ゲームに直接のリーダーボードキャプチャ無し。ランクテーブル構成はリザルトの統計パネルから導出。*
 
-![Risk of Rain 2 リザルト（統計テーブル構成）](references/ui/web-refs/results/risk-of-rain-2-defeat-500x281.jpg)
+**Risk of Rain 2 リザルト（統計テーブル構成）** ([画面を見る](https://interfaceingame.com/games/risk-of-rain-2/))  
 **内容.** 左の統計パネルに項目別の数値を行揃えで列挙。**理由.** 行揃えのテーブルが多数の数値を最速で比較できる。→ 適用: ランクテーブル(4)·自順位ハイライト(5) の行構造。
 
 > 文章で: 実際のリーダーボードキャプチャは後で Game UI Database の `Leaderboards & Ranking`（scrn=55）から追加可能 — Appendix B 参照（GUIDB のヘッドレス制限に注意）。フィルタ(2)·記録タイプ(3)·自順位(5) は一般的なリーダーボードパターンから文章で導出。
@@ -664,10 +664,10 @@ GDD §10 の記録（Dream Break Time、ボススプリット、隠しボスア�
 #### 参照
 *出典: ui-ref による収集 — interfaceingame（HUD）。*
 
-![Hades 戦闘 HUD](references/ui/web-refs/hud/hades-fight-500x281.jpg)
+**Hades 戦闘 HUD** ([画面を見る](https://interfaceingame.com/games/hades/))  
 **内容.** 最小限のクローム、左上に HP/リソース、右下にアビリティ。**理由.** HUD を端に押しやり、中央を戦闘の可読性のために空けておく。→ 適用: 中央を空に、クロームを最小に。バイタルは左上(2·3·4·5)、スキル/アルトは下部(8·9)。
 
-![Hades インゲーム](references/ui/web-refs/hud/hades-in-game-500x281.jpg)
+**Hades インゲーム** ([画面を見る](https://interfaceingame.com/games/hades/))  
 **内容.** リソース/クールダウンを放射/ゲージで表示。**理由.** テキスト無しでリソース/クールダウンを読む。→ 適用: スキル放射(8)·アルトゲージ(9)。
 
 > 文章で: タイマーは通常 **中央上/右上** に置かれるが、ここでは **目覚まし時計（ダイエジェティック）を左上に固定** する（意図的な例外 — UX 設計意図参照）。XP = 最上部の細い全幅ストリップ。
@@ -775,7 +775,7 @@ GDD §10 の記録（Dream Break Time、ボススプリット、隠しボスア�
 #### 参照
 *出典: ui-ref による収集 — interfaceingame; ボスバー占有は文章から（今回はクリーンなボスバーのキャプチャ無し）。*
 
-![Returnal ステータス / 脅威表示](references/ui/web-refs/hud/returnal-status-500x281.png)
+**Returnal ステータス / 脅威表示** ([画面を見る](https://interfaceingame.com/games/returnal/))  
 **内容.** 敵/脅威ステータスをプレイヤー HUD とは別に強調。**理由.** 「壊すチャンス」を浮かび上がらせる。→ 適用: シールドクラック/グロッキー(11)·カウンターウィンドウ(12)。
 
 > **意図的な例外（重要）:** survivor-like の標準は「タイマー中央上 → ボス HP がそのスロットを取る」だ。ここではタイマーは **目覚まし時計（ワールドオブジェクト）で左上固定**。代わりに **中央上スロットは平時は空、戦闘中はボス HP バーが所有** する（同じ物理スロットを時間軸で共有）。安全策: ① ボス戦でも目覚まし時計は左上に残る。② 隠しボス戦では §4-1 に従い **残り時間をボスバー内にインセット**。ボスバー = 中央上、HP55% フェーズでセグメント化（§7-1）、ボスの名前を表示（LoL Swarm / GUIDB パターン、§B-2）。
@@ -858,10 +858,10 @@ Dream Break カットシーン開始後に 7:00: 撃破イベントが既にロ�
 #### 参照
 *出典: ui-ref による収集 — interfaceingame（恩恵/カード選択）。*
 
-![Slay the Spire カード選択](references/ui/web-refs/levelup-reward/slay-the-spire-choose-a-card-500x281.png)
+**Slay the Spire カード選択** ([画面を見る](https://interfaceingame.com/games/slay-the-spire/))  
 **内容.** カードグリッド、効果のホバーツールチップ、「Choose a Card」プロンプト、上部に通貨。**理由.** カード = アイコン+名前+効果が 1s で読め、ホバーで詳細。→ 適用: カード(4)·レアリティ(5)·増減/説明(6)·プロンプト(7)。
 
-![Hades 報酬部屋（Well of Charon）](references/ui/web-refs/levelup-reward/hades-well-of-charon-500x281.jpg)
+**Hades 報酬部屋（Well of Charon）** ([画面を見る](https://interfaceingame.com/games/hades/))  
 **内容.** 報酬候補を短い効果付きのカード/アイコンで。**理由.** 報酬の明確さ。→ 適用: 簡潔なカード効果。
 
 > 文章で: **ポーズ + 3–4 枚のカード**（Vampire Survivors）、**選択の明確さ + レアリティ色**（Hades）、**選びながら現在ビルドを確認**（20MTD の欠落）→ 現在ビルドパネル(3)。
@@ -951,10 +951,10 @@ Dream Break カットシーン開始後に 7:00: 撃破イベントが既にロ�
 #### 参照
 *出典: ui-ref による収集 — interfaceingame（スキルツリー / 報酬）。*
 
-![Hades Mirror of Night（ノード + 説明）](references/ui/web-refs/skill-tree/hades-mirror-of-night-500x281.jpg)
+**Hades Mirror of Night（ノード + 説明）** ([画面を見る](https://interfaceingame.com/games/hades/))  
 **内容.** 強化行/ノード、右上に通貨、右下に選択項目の説明。**理由.** ノード+説明が効果/コスト/前提を確認させる。→ 適用: ノードグラフ(4)·ノード状態(5)·ノード情報(6)·スキルポイント(2)。
 
-![Slay the Spire 報酬](references/ui/web-refs/levelup-reward/slay-the-spire-rewards-500x281.jpg)
+**Slay the Spire 報酬** ([画面を見る](https://interfaceingame.com/games/slay-the-spire/))  
 **内容.** 報酬アイテムを選ぶカード/リスト。**理由.** 同じカード文法を 4 アイテム選択に再利用。→ 適用: 4 選択（C-CARD、4 枚、Rare 保証）。
 
 > 文章で: 恒久成長（ツリー）とラン報酬（アイテム）を **ステップで分離**（§12-3）。4 選択にノードを入れない。
@@ -1051,7 +1051,7 @@ Dream Break カットシーン開始後に 7:00: 撃破イベントが既にロ�
 #### 参照
 *出典: ui-ref による収集 — interfaceingame（ポーズ）。*
 
-![Risk of Rain 2 ポーズ](references/ui/web-refs/pause/risk-of-rain-2-paused-500x281.jpg)
+**Risk of Rain 2 ポーズ** ([画面を見る](https://interfaceingame.com/games/risk-of-rain-2/))  
 **内容.** 暗転したフィールドに中央縦型メニュー（Resume/Settings/Quit to Menu/Quit to Desktop）。**理由.** ポーズは短い中央縦型メニューが最良 — 素早く再開するか離れる。→ 適用: 暗転(1)·中央メニュー(2)·ハイライト(3)·入力(5)。
 
 > 文章で: 再開時の方向感のため **ランサマリー(4)**（時間/浄化/封印）を追加。メイン/終了は進捗を失う → 確認。
@@ -1134,10 +1134,10 @@ Dream Break カットシーン開始後に 7:00: 撃破イベントが既にロ�
 #### 参照
 *出典: ui-ref による収集 — interfaceingame（リザルト）。*
 
-![Risk of Rain 2 敗北](references/ui/web-refs/results/risk-of-rain-2-defeat-500x281.jpg)
+**Risk of Rain 2 敗北** ([画面を見る](https://interfaceingame.com/games/risk-of-rain-2/))  
 **内容.** 「Defeat!」タイトル、左に Stats パネル（時間/キル/ダメージ…）、右に Info（クラス/撃破者/Items Collected/Unlocked）、Continue。**理由.** ビルド（アイテム/アンロック）と統計（記録）を分離してどちらも窮屈にしない。→ 適用: 終了バッジ(1)·最終ビルド(3)·ラン統計(4)·通貨/アンロック(6)。
 
-![Hades ゲームオーバー](references/ui/web-refs/results/hades-game-over-500x281.jpg)
+**Hades ゲームオーバー** ([画面を見る](https://interfaceingame.com/games/hades/))  
 **内容.** 到達記録付きの失敗画面。**理由.** 失敗でも到達点 / 次の目標で締める。→ 適用: FailedWake 分岐(2) + 次の目標。
 
 > 文章で: **リザルトはビルドと統計を分割** しなければならない（Brotato）。Dream Break = 勝利、Dawn Wake = 安堵、Failed = 静か — 同じ画面、異なる感情。
@@ -1283,7 +1283,7 @@ UX 設計意図の各節は以下のフレームワークで推論するが、�
 | Xbox XAG; IGDA GASIG Top Ten; Game Accessibility Guidelines | 色非依存、字幕、揺れ/閃光トグル、リマップ、難易度/速度 |
 
 ## Appendix B. 参照索引 / 収集レシピ
-- **Game UI Reference CLI（`ui-ref`）** を用いて **interfaceingame.com** のゲーム別ページから収集: Hades · Risk of Rain 2 · Honkai: Star Rail · Slay the Spire · Returnal · Hollow Knight · Moonlighter · Destiny 2。画面種別ごとに `references/ui/web-refs/<category>/` へ整理。個人的な調査引用であり、再配布可能なアセットパックではない。マニフェスト: `ui_research/manifests/local_ui_refs_manifest.md`。
+- **Game UI Reference CLI（`ui-ref`）** を用いて **interfaceingame.com** のゲーム別ページから収集: Hades · Risk of Rain 2 · Honkai: Star Rail · Slay the Spire · Returnal · Hollow Knight · Moonlighter · Destiny 2。画像は作業した PC にのみ置き、このリポジトリには含まない。
 
 ```bash
 # one-time: pip install playwright && playwright install chromium

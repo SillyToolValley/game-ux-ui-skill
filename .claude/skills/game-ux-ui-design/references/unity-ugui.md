@@ -54,6 +54,13 @@ backgrounds need less, so check on the real scene. Light plates need little or n
   rendered text.
 - **Outlines grow inward too.** Set face dilate to half the outline width or outlined labels look
   thinner than plain ones.
+- **Changing `font` resets the material.** A game that swaps fonts per language loses every outline
+  on the swapped ones, silently: here only Korean still had them. After the swap, put back a copy of
+  the authored material with the new font's atlas, size and gradient scale. Check a capture in a second language.
+- **An outline needs its keyword** (`OUTLINE_ON`), not only a width in the material. With it off
+  the inspector shows a width and the screen shows nothing.
+- **Outline width is a share of the letter size.** The material that suits a 48 timer gives under 1 px
+  at 22. Use a second, thicker material for small labels, and look at dense scripts for filled gaps.
 - **An outline material saved outside the font asset** can keep a stale atlas after the font is
   re-imported in the editor. The sign is that only some characters vanish. Reassign the atlas.
 - **Bold plus ellipsis:** some versions look for the ellipsis only in the bold face and fall back to

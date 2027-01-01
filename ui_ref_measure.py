@@ -39,6 +39,8 @@ CORE_SHARE = 0.9  # how far along that blend a pixel must be to be the text colo
 BAND = 3  # px beyond the clearance that count as "right behind" the text
 SPECK = 1  # shapes of this many pixels or fewer are noise
 STRAY = 3  # pixels per slice around the line that may be noise; a count, because a share would hide a thin stripe
+SMALLEST_CAPTURE = 600  # px; a shorter image is taken for a crop of the screen
+OUTLINE = 4  # px around a letter in which an outline can sit
 STRAY_BETWEEN = 1  # the same between the letters, where anything thin is already left out
 MERGE_RATIO = 1.25  # below this two areas read as one in greyscale
 
@@ -225,6 +227,8 @@ def png_bytes(image: Path) -> bytes:
 
     try:
         return base64.b64decode(ui_ref_anchor._with_page((400, 300), work))
+    except ui_ref_anchor.BrowserError as exc:
+        raise SystemExit(f"{image.name} cannot be read as an image. Save the capture as PNG.") from exc
     except ui_ref_anchor.BrowserUnavailable as exc:
         raise SystemExit(f"{image.name} is not an 8-bit, non-interlaced PNG. Save it as one, or: {exc}") from exc
 
@@ -312,7 +316,7 @@ def _drop_strays(mask: list[list[bool]]) -> tuple[int, bool]:
     whether a wide, mostly filled shape remains: a button or a panel, not a letter."""
     height, width = len(mask), len(mask[0])
     seen = [[False] * width for _ in range(height)]
-    cut, plate_like = 0, False
+    cut, shapes = 0, []
     for top in range(height):
         for left in range(width):
             if not mask[top][left] or seen[top][left]:
@@ -334,10 +338,24 @@ def _drop_strays(mask: list[list[bool]]) -> tuple[int, bool]:
                     mask[y][x] = False
                 cut += 0 if speck else len(shape)
                 continue
-            tall = max(y for y, _ in shape) - min(y for y, _ in shape) + 1
-            wide = max(x for _, x in shape) - min(x for _, x in shape) + 1
-            plate_like = plate_like or (tall >= 8 and wide >= tall * 1.5 and len(shape) >= tall * wide * 0.7)
-    return cut, plate_like
+            shapes.append(shape)
+    if not shapes:
+        return cut, False
+    line = max(y for shape in shapes for y, _ in shape) - min(y for shape in shapes for y, _ in shape) + 1
+    return cut, any(_is_plate(shape, line) for shape in shapes)
+
+
+def _is_plate(shape: list[tuple[int, int]], line: int) -> bool:
+    """A button: as tall as most of the line, clearly wider than tall, mostly filled, and solid along
+    its top and bottom. Letters that touch each other, a hyphen, or the closed box in 목 are not."""
+    top, left = min(y for y, _ in shape), min(x for _, x in shape)
+    tall, wide = max(y for y, _ in shape) - top + 1, max(x for _, x in shape) - left + 1
+    if tall < 8 or tall < line * 0.6 or wide < tall * 1.5 or len(shape) < tall * wide * 0.7:
+        return False
+    filled = [0] * tall
+    for y, _ in shape:
+        filled[y - top] += 1
+    return min(filled[1], filled[2], filled[-2], filled[-3]) >= wide * 0.8
 
 
 def _has_blob(rows: list[list[Pixel]], mask: list[list[bool]], ink: Pixel, plate: Pixel, height: int) -> bool:
@@ -399,6 +417,27 @@ def _worst_nearby(rows: list[list[Pixel]], mask: list[list[bool]], ink_light: fl
                 for (between, _), values in slices.items() if len(values) >= 8), default=None)
 
 
+def _outline_contrast(rows: list[list[Pixel]], mask: list[list[bool]], ink_light: float, cell: int) -> float | None:
+    """What a letter is set off by at its own edge: going outwards from the text, the best contrast met
+    within OUTLINE px, at the place where that is lowest. Above the contrast nearby, it is an outline."""
+    height, width = len(mask), len(mask[0])
+    best = {(y, x): 1.0 for y in range(height) for x in range(width) if mask[y][x]}
+    front = dict(best)
+    slices: dict[int, list[float]] = {}
+    for step in range(1, OUTLINE + 1):
+        following: dict[tuple[int, int], float] = {}
+        for (y, x), met in front.items():
+            for ny in range(max(0, y - 1), min(height, y + 2)):
+                for nx in range(max(0, x - 1), min(width, x + 2)):
+                    if (ny, nx) not in best:
+                        following[ny, nx] = min(met, following.get((ny, nx), met))
+        front = {at: max(met, contrast(ink_light, luminance(rows[at[0]][at[1]]))) for at, met in following.items()}
+        best.update(front)
+    for (_, x), met in front.items():
+        slices.setdefault(x // cell, []).append(met)
+    return min((sorted(values)[STRAY] for values in slices.values() if len(values) >= 8), default=None)
+
+
 def measure_text(rows: list[list[Pixel]], text: Pixel | None = None) -> dict[str, Any]:
     """Height and contrast of ONE line of text. `rows_of_ink` above 1 means there is a gap between
     rows of ink: several lines, or one line of letters made of separate parts. Pixels cannot tell
@@ -426,6 +465,9 @@ def measure_text(rows: list[list[Pixel]], text: Pixel | None = None) -> dict[str
     if not cut:
         worst = _worst_nearby(rows, mask, ink_light, max(8, result["height_px"]))
         result["contrast_worst"] = round_down(worst) if worst is not None else None
+        edge = _outline_contrast(rows, mask, ink_light, max(8, result["height_px"]))
+        if worst is not None and edge is not None and edge >= max(worst, result["contrast"]) * 1.2:
+            result["contrast_outline"] = round_down(edge)
     return result
 
 
@@ -478,11 +520,16 @@ def command_measure(args: argparse.Namespace) -> int:
                  f"Height: {report['height_px']} px top to bottom" + (f", over {report['rows_of_ink']} rows of ink" if several else ""),
                  f"Contrast: {report['contrast']}:1 typical, "
                  + (f"{worst}:1 at the worst spot nearby" if worst is not None else "worst spot not measured")]
+        if "contrast_outline" in report:
+            lines.append(f"Outline: the letters are edged at {report['contrast_outline']}:1 or better, so that is what counts")
         if several:
             failures.append("height not measured: there are gaps between rows of ink. Box one line at a time, or add "
                             "--single-line if this is one line whose letters have separate parts, such as an accent or 목")
+        elif args.platform and not args.capture_height and image_height < SMALLEST_CAPTURE:
+            failures.append(f"height not judged: this image is {image_height} px tall, so it looks like a crop, and the floor "
+                            "depends on the height of the whole screen. Measure the full capture, or add --capture-height")
         elif args.platform:
-            floor, recommended = height_floor(args.platform, image_height)
+            floor, recommended = height_floor(args.platform, args.capture_height or image_height)
             report["height_floor_px"], report["height_recommended_px"] = floor, recommended
             if report["height_px"] < floor:
                 failures.append(f"{report['height_px']} px is under the {floor:g} px {args.platform} floor at this capture height")
@@ -493,7 +540,7 @@ def command_measure(args: argparse.Namespace) -> int:
                             "letter, make the box larger. If it is the scene, the text can disappear into it there")
         elif worst is None:
             failures.append("worst spot not measured: too little background in the box. Leave a few pixels around the text")
-        lowest = worst if worst is not None else report["contrast"]
+        lowest = report.get("contrast_outline") or (worst if worst is not None else report["contrast"])
         if lowest < args.min_contrast:
             failures.append(f"contrast {lowest}:1 is under {args.min_contrast:g}:1")
     report["failures"] = failures
@@ -514,6 +561,7 @@ def register_measure_command(sub: Any) -> None:
     measure.add_argument("image", help="Native-size screenshot. 8-bit, non-interlaced PNG needs nothing extra; other formats need the browser extra.")
     measure.add_argument("--box", required=True, help="x,y,width,height around one line of text in one colour and size, with a few pixels of background.")
     measure.add_argument("--text", default=None, help="Text colour as #RRGGBB when detection picks the wrong one.")
+    measure.add_argument("--capture-height", type=int, default=None, help="Height of the whole screen in px, when the image is a crop.")
     measure.add_argument("--single-line", action="store_true", help="The box holds one line, even if its letters have separate parts (accents, 목, 三).")
     measure.add_argument("--versus", default=None, help="Second x,y,width,height: compare the two areas without colour instead.")
     measure.add_argument("--ignore-alpha", action="store_true", help="Use the colours as stored in a PNG with transparency. Engine captures often carry an unused alpha channel.")

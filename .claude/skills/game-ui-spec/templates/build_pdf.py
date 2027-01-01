@@ -68,6 +68,18 @@ def _rewrite_paths(html, reldir):
     return re.sub(r'(<img\b[^>]*\bsrc=")(?![A-Za-z][A-Za-z0-9+.-]*:|/|\\\\|#)([^"]+)"',
                   lambda m: f'{m.group(1)}{reldir}/{m.group(2)}"', html)
 
+def _local_links(html, link_base):
+    """A browser prints a relative link as a full path on this computer, user folder included. Point
+    such links at link_base (for example the repository page), or keep only their text."""
+    def swap(match):
+        href = match.group(1)
+        if re.match(r'(?i)#|(?:https?|mailto):', href):
+            return match.group(0)
+        if link_base and not re.match(r'(?i)/|[a-z]+:', href):
+            return f'<a href="{link_base.rstrip("/")}/{href}">{match.group(2)}</a>'
+        return match.group(2)
+    return re.sub(r'<a\b[^>]*\bhref="([^"]*)"[^>]*>(.*?)</a>', swap, html, flags=re.S)
+
 def detect_lang(text):
     if re.search(r'[가-힣]', text): return 'ko'
     if re.search(r'[ぁ-んァ-ヶ]', text): return 'ja'
@@ -79,7 +91,7 @@ GENERATED_MARKER = "<!-- generated-by: game-ui-spec/build_pdf.py -->"
 OWN_MARKERS = (GENERATED_MARKER, "<!-- generated-by: game-ux-ui-design/build_pdf.py -->")
 
 
-def build(md_path, css_path, out_pdf, appends=None, lang="auto", html_out=None):
+def build(md_path, css_path, out_pdf, appends=None, lang="auto", html_out=None, link_base=None):
     configure_console()
     md_path = os.path.abspath(md_path)
     out_pdf = os.path.abspath(out_pdf)
@@ -118,6 +130,7 @@ def build(md_path, css_path, out_pdf, appends=None, lang="auto", html_out=None):
     html_dir = os.path.dirname(html_path) or "."
     source_from_html = os.path.relpath(src_dir, html_dir).replace(os.sep, '/')
     body = _rewrite_paths(body, source_from_html)
+    body = _local_links(body, link_base)
     os.makedirs(os.path.dirname(html_path) or ".", exist_ok=True)
     with open(html_path, 'w', encoding='utf-8') as f:
         f.write(f'{GENERATED_MARKER}\n<!doctype html><html lang="{html.escape(lang)}"><head><meta charset="utf-8">'
@@ -165,10 +178,12 @@ if __name__ == "__main__":
     ap.add_argument("--html-out", default=None,
                     help="Print-oriented HTML path. By default, an existing HTML owned by another tool is preserved.")
     ap.add_argument("--lang", default="auto", help="HTML language tag (auto, ko, en, ja, zh...).")
+    ap.add_argument("--link-base", default=None,
+                    help="URL put in front of relative links. Without it they become plain text, so no local path ends up in the PDF.")
     ap.add_argument("--append", action="append", default=[],
                     help="Extra markdown to append as an appendix (e.g. reference pages); repeatable.")
     a = ap.parse_args()
     out = a.out or os.path.splitext(os.path.abspath(a.md))[0] + ".pdf"
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-    _, generated = build(a.md, a.css, out, appends=a.append, lang=a.lang, html_out=a.html_out)
+    _, generated = build(a.md, a.css, out, appends=a.append, lang=a.lang, html_out=a.html_out, link_base=a.link_base)
     raise SystemExit(0 if generated else 1)

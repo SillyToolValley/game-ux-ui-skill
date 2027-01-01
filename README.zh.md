@@ -23,7 +23,7 @@
 ```bash
 git clone https://github.com/SillyToolValley/game-ux-ui-skill
 mkdir -p your-game/.claude/skills
-cp -r game-ux-ui-skill/.claude/skills/game-ux-ui-design your-game/.claude/skills/
+cp -r game-ux-ui-skill/.claude/skills/game-ux-ui-design your-game/.claude/skills/   # 如有旧文件夹，请先删除
 # 仅在还需要书面规格时：
 cp -r game-ux-ui-skill/.claude/skills/game-ui-spec your-game/.claude/skills/
 ```

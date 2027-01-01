@@ -114,6 +114,33 @@ class AnchorWorkflowTests(unittest.TestCase):
         self.assertIn("Aspect ratios differ", output)
         self.assertIn("exceeds the usual cap", output)
 
+    def test_compare_refuses_what_is_not_an_image(self) -> None:
+        self.add_hero()
+        (self.root / "build.html").write_text("<p>hi</p>", encoding="utf-8")
+        with self.assertRaises(SystemExit) as raised:
+            self.run_cli("compare", "build.html", "--screen", "level-up")
+        self.assertIn("ui-ref shot", str(raised.exception))
+        self.assertFalse((self.root / "ui_anchor" / "level-up" / "rounds" / "01").exists())
+
+    def test_compare_links_file_names_with_special_characters(self) -> None:
+        (self.root / "shot #1 100%.png").write_bytes(png_stub(1920, 1080))
+        self.run_cli("compare", "shot #1 100%.png", "--against", "hero.png", "--out", "sheet.html")
+        self.assertIn('src="shot%20%231%20100%25.png"', (self.root / "sheet.html").read_text(encoding="utf-8"))
+
+    def test_own_game_critique_skips_originality(self) -> None:
+        self.assertIn("our assets, not a clone", ui_ref_anchor.critique_template("hud", 1, "x"))
+        self.assertIn("your own screen", ui_ref_anchor.critique_template("hud", 1, "x", own_game=True))
+
+    def test_ultrawide_anchor_is_shot_at_its_own_size(self) -> None:
+        for size, expected in (((3440, 1440), (3440, 1440)), ((3840, 2160), (1920, 1080))):
+            (self.root / "wide.png").write_bytes(png_stub(*size))
+            self.run_cli("anchor", "add", "wide.png", "--screen", f"w{size[0]}", "--own-game")
+            (self.root / "b.html").write_text("<p>hi</p>", encoding="utf-8")
+            with mock.patch.object(ui_ref_anchor, "take_screenshot") as shot:
+                shot.side_effect = lambda url, out, *rest: (out.parent.mkdir(parents=True, exist_ok=True), out.write_bytes(png_stub(*size)))
+                self.run_cli("shot", "b.html", "--screen", f"w{size[0]}")
+            self.assertEqual(shot.call_args.args[2], expected)
+
     def test_compare_escapes_game_title(self) -> None:
         self.run_cli("anchor", "add", "hero.png", "--screen", "hud", "--game", "<script>alert(1)</script>")
         (self.root / "build.png").write_bytes(png_stub(1920, 1080))
